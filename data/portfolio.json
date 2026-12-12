@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "tagline": "Passionate Developer"
+  },
+  "projects": [
+    {
+      "title": "Project 1",
+      "description": "A brief description of project 1",
+      "tags": ["React", "Node.js"]
+    },
+    {
+      "title": "Project 2",
+      "description": "A brief description of project 2",
+      "tags": ["Next.js", "TypeScript"]
+    },
+    {
+      "title": "Project 3",
+      "description": "A brief description of project 3",
+      "tags": ["React", "Tailwind"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "React",
+      "level": "Expert"
+    },
+    {
+      "name": "Next.js",
+      "level": "Expert"
+    },
+    {
+      "name": "TypeScript",
+      "level": "Advanced"
+    },
+    {
+      "name": "Tailwind CSS",
+      "level": "Expert"
+    },
+    {
+      "name": "Node.js",
+      "level": "Intermediate"
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "Intermediate"
+    }
+  ]
+}
