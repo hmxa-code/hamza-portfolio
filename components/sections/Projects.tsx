@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import {
   ExternalLink,
   Sparkles,
@@ -9,10 +9,13 @@ import {
   Lock,
   Flame,
   LayoutGrid,
+  Maximize2,
+  X,
+  Layers,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SpotlightCard, SectionHeader } from "@/components/ui/motion-primitives"
 
 type ProjectCategory =
   | "all"
@@ -57,7 +60,13 @@ interface Project {
 function PlatformLogo({ src, alt }: { src?: string; alt?: string }) {
   const [failed, setFailed] = React.useState(false)
 
-  if (!src || failed) return null
+  if (!src || failed) {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0">
+        <Layers className="h-3.5 w-3.5" />
+      </span>
+    )
+  }
 
   return (
     <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white p-1 border border-border/50 shadow-xs shrink-0 overflow-hidden">
@@ -226,169 +235,359 @@ const categories: { key: ProjectCategory; label: string; logoUrl?: string }[] = 
 ]
 
 export function Projects() {
+  const prefersReducedMotion = useReducedMotion()
   const [activeFilter, setActiveFilter] = React.useState<ProjectCategory>("all")
+  const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
 
-  const filteredProjects = projectsData.filter((project) =>
-    activeFilter === "all" ? true : project.category === activeFilter
+  const filteredProjects = React.useMemo(
+    () =>
+      projectsData.filter((project) =>
+        activeFilter === "all" ? true : project.category === activeFilter
+      ),
+    [activeFilter]
   )
 
+  React.useEffect(() => {
+    if (!selectedProject) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [selectedProject])
+
   return (
-    <section id="projects" className="relative py-24 bg-background overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
+    <section id="projects" aria-labelledby="projects-heading" className="relative py-24 bg-background overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[150px] pointer-events-none"
+      />
 
       <div className="container max-w-6xl mx-auto px-4 z-10 relative">
-        <div className="flex flex-col items-center text-center space-y-4 mb-14">
-          <Badge
-            variant="outline"
-            className="px-4 py-1.5 rounded-full border-primary/30 bg-primary/5 text-primary gap-2"
-          >
-            <span>Featured Portfolio</span>
-          </Badge>
+        <SectionHeader
+          headingId="projects-heading"
+          badge="Featured Portfolio"
+          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
+          title={
+            <>
+              Selected Production{" "}
+              <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                Projects &amp; Work
+              </span>
+            </>
+          }
+          description="Client websites, CMS builds and maintenance, CRM-linked funnel landing pages, Jamstack sites, and full-stack web apps."
+        />
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Selected Production{" "}
-            <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-              Projects & Work
-            </span>
-          </h2>
+        {/* Animated Category Filter Pills */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by platform"
+          className="flex flex-wrap items-center justify-center gap-2 mb-12"
+        >
+          {categories.map((cat) => {
+            const isActive = activeFilter === cat.key
+            const count =
+              cat.key === "all"
+                ? projectsData.length
+                : projectsData.filter((p) => p.category === cat.key).length
 
-          <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
-            Client websites, CMS builds and maintenance, CRM-linked funnel landing pages, Jamstack sites, and full-stack web apps.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              type="button"
-              onClick={() => setActiveFilter(cat.key)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                activeFilter === cat.key
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
-                  : "bg-accent/40 text-muted-foreground hover:bg-accent hover:text-foreground border border-border/40"
-              }`}
-            >
-              {cat.logoUrl && (
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white p-0.5 overflow-hidden shrink-0">
-                  <img
-                    src={cat.logoUrl}
-                    alt={`${cat.label} icon`}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </span>
-              )}
-              <span>{cat.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {filteredProjects.map((project) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-                key={project.id}
-                className={`group relative p-6 sm:p-7 rounded-2xl border bg-background/60 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
-                  project.isFeatured
-                    ? "border-primary/50 ring-1 ring-primary/20"
-                    : "border-border/50 hover:border-primary/40"
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(cat.key)}
+                className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer border ${
+                  isActive
+                    ? "text-primary-foreground border-transparent"
+                    : "bg-card/65 text-muted-foreground hover:bg-accent/70 hover:text-foreground border-border/50"
                 }`}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-2">
-                      <PlatformLogo src={project.logoUrl} alt={project.logoAlt} />
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {project.categoryLabel}
-                      </span>
+                {isActive && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 30 }
+                    }
+                    className="absolute inset-0 rounded-full bg-primary shadow-md shadow-primary/25"
+                  />
+                )}
+                {cat.logoUrl && (
+                  <span className="relative z-10 inline-flex h-4 w-4 items-center justify-center rounded-full bg-white p-0.5 overflow-hidden shrink-0">
+                    <img
+                      src={cat.logoUrl}
+                      alt={`${cat.label} icon`}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                )}
+                <span className="relative z-10">{cat.label}</span>
+                <span
+                  className={`relative z-10 rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                    isActive
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Projects Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                layout
+                key={project.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                transition={{
+                  duration: 0.28,
+                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.25),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="h-full"
+              >
+                <SpotlightCard
+                  featured={project.isFeatured}
+                  className="h-full p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 min-w-0">
+                        <PlatformLogo src={project.logoUrl} alt={project.logoAlt} />
+                        <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 truncate">
+                          {project.categoryLabel}
+                        </span>
+                      </div>
+
+                      {project.isFeatured && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/30 shrink-0">
+                          <Flame className="h-3 w-3 fill-amber-500" /> FEATURED
+                        </span>
+                      )}
                     </div>
 
-                    {project.isFeatured && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/30 shrink-0">
+                    <div>
+                      <h3 className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors flex items-center gap-2">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground/90 mt-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {project.subLinks && project.subLinks.length > 0 && (
+                      <div className="pt-2 space-y-1.5 border-t border-border/30">
+                        <p className="text-[11px] font-mono font-semibold text-foreground/80 flex items-center gap-1">
+                          <LayoutGrid className="h-3 w-3 text-primary" /> Live Academy Pages:
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.subLinks.map((sub, i) => (
+                            <a
+                              key={i}
+                              href={sub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent/60 hover:bg-primary/20 hover:text-primary border border-border/40 transition-colors inline-flex items-center gap-1"
+                            >
+                              <span>{sub.name}</span>
+                              <ExternalLink className="h-2.5 w-2.5" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.tags.map((tag, i) => (
+                        <span
+                          key={i}
+                          className="text-[11px] font-mono bg-accent/55 text-muted-foreground px-2 py-0.5 rounded border border-border/35"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-5 mt-6 border-t border-border/40 flex items-center justify-between gap-2">
+                    {project.metrics ? (
+                      <span className="text-[11px] font-mono text-emerald-500 font-semibold flex items-center gap-1">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> {project.metrics}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        aria-label={`Inspect ${project.title} details`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background/70 text-muted-foreground hover:border-primary/50 hover:text-primary transition-colors cursor-pointer"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </button>
+
+                      {project.linkComingSoon ? (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-full border border-border">
+                          <Lock className="h-3 w-3" /> Soon
+                        </span>
+                      ) : project.liveUrl ? (
+                        <Button
+                          asChild
+                          size="sm"
+                          variant="outline"
+                          className="rounded-full text-xs font-mono gap-1.5 h-8 border-border/60 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
+                        >
+                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                            <span>Visit Live</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      {/* Interactive Project Inspection Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/75 backdrop-blur-md"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl rounded-2xl border border-border/70 bg-card/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-border/60 px-6 py-4 bg-muted/30">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <PlatformLogo src={selectedProject.logoUrl} alt={selectedProject.logoAlt} />
+                  <span className="text-xs font-mono font-semibold text-primary truncate">
+                    {selectedProject.categoryLabel}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  className="rounded-lg p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 id="project-modal-title" className="text-2xl font-bold tracking-tight">
+                      {selectedProject.title}
+                    </h3>
+                    {selectedProject.isFeatured && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/30">
                         <Flame className="h-3 w-3 fill-amber-500" /> FEATURED
                       </span>
                     )}
                   </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                </div>
 
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors flex items-center gap-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground/90 mt-2 leading-relaxed">
-                      {project.description}
-                    </p>
+                {selectedProject.metrics && (
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2 text-xs font-mono text-emerald-500 font-semibold">
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>Delivery Outcome: {selectedProject.metrics}</span>
                   </div>
+                )}
 
-                  {project.subLinks && project.subLinks.length > 0 && (
-                    <div className="pt-2 space-y-1.5 border-t border-border/30">
-                      <p className="text-[11px] font-mono font-semibold text-foreground/80 flex items-center gap-1">
-                        <LayoutGrid className="h-3 w-3 text-primary" /> Live Academy Pages:
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.subLinks.map((sub, i) => (
-                          <a
-                            key={i}
-                            href={sub.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent/60 hover:bg-primary/20 hover:text-primary border border-border/40 transition-colors inline-flex items-center gap-1"
-                          >
-                            <span>{sub.name}</span>
-                            <ExternalLink className="h-2.5 w-2.5" />
-                          </a>
-                        ))}
-                      </div>
+                {selectedProject.subLinks && selectedProject.subLinks.length > 0 && (
+                  <div className="space-y-2.5 rounded-xl border border-border/50 bg-muted/25 p-4">
+                    <p className="text-xs font-mono font-semibold text-foreground flex items-center gap-1.5">
+                      <LayoutGrid className="h-3.5 w-3.5 text-primary" /> Live Academy Pages (
+                      {selectedProject.subLinks.length})
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {selectedProject.subLinks.map((sub, i) => (
+                        <a
+                          key={i}
+                          href={sub.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between gap-2 rounded-lg border border-border/50 bg-background/70 px-3 py-2 text-xs font-mono hover:border-primary/50 hover:text-primary transition-colors"
+                        >
+                          <span className="truncate">{sub.name}</span>
+                          <ExternalLink className="h-3 w-3 shrink-0" />
+                        </a>
+                      ))}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.tags.map((tag, i) => (
+                <div className="space-y-2">
+                  <p className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                    Stack &amp; Scope
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="text-[11px] font-mono bg-accent/50 text-muted-foreground px-2 py-0.5 rounded"
+                        className="text-xs font-mono bg-accent/60 text-foreground/85 px-2.5 py-1 rounded-md border border-border/40"
                       >
                         #{tag}
                       </span>
                     ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between gap-2">
-                  {project.metrics && (
-                    <span className="text-[11px] font-mono text-emerald-500 font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> {project.metrics}
-                    </span>
-                  )}
-
-                  {project.linkComingSoon ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-full border border-border">
-                      <Lock className="h-3 w-3" /> Link Coming Soon
-                    </span>
-                  ) : project.liveUrl ? (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="outline"
-                      className="rounded-full text-xs font-mono gap-1.5 h-8 border-border/60 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
-                    >
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <span>Visit Live</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </Button>
-                  ) : null}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+              <div className="flex items-center justify-between gap-3 border-t border-border/60 px-6 py-4 bg-muted/20">
+                <span className="text-[11px] font-mono text-muted-foreground">ESC to close</span>
+                {selectedProject.linkComingSoon ? (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-muted/60 px-3.5 py-2 rounded-full border border-border">
+                    <Lock className="h-3.5 w-3.5" /> Link Coming Soon
+                  </span>
+                ) : selectedProject.liveUrl ? (
+                  <Button asChild size="sm" variant="glow" className="rounded-full gap-1.5 px-5">
+                    <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <span>Launch Live Site</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

@@ -1,7 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion"
 import {
   Briefcase,
   Calendar,
@@ -13,7 +19,7 @@ import {
   Layers,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { SpotlightCard, SectionHeader } from "@/components/ui/motion-primitives"
 
 type ExperienceCategory = "project" | "job"
 type FilterTab = "all" | "project" | "job"
@@ -206,6 +212,14 @@ function ExperienceGroup({
   icon: React.ReactNode
   items: ExperienceItem[]
 }) {
+  const prefersReducedMotion = useReducedMotion()
+  const timelineRef = React.useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 55%"],
+  })
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/60">
@@ -223,31 +237,44 @@ function ExperienceGroup({
         </span>
       </div>
 
-      <div className="relative border-l-2 border-border/50 ml-3 sm:ml-6 space-y-10 pl-6 sm:pl-9">
+      <div ref={timelineRef} className="relative ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-9">
+        {/* Background static spine */}
+        <div
+          aria-hidden="true"
+          className="absolute left-0 top-2 bottom-2 w-[2px] bg-border/50 rounded-full"
+        />
+
+        {/* Scroll-linked glowing progress spine */}
+        {!prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScale, transformOrigin: "top" }}
+            className="absolute left-0 top-2 bottom-2 w-[2px] bg-gradient-to-b from-primary via-indigo-400 to-cyan-400 rounded-full shadow-[0_0_12px_rgba(var(--primary-rgb),0.55)]"
+          />
+        )}
+
         {items.map((exp, index) => (
           <motion.div
             key={exp.id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.35, delay: index * 0.06 }}
+            transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="relative group"
           >
-            <div className="absolute -left-[31px] sm:-left-[43px] top-2 h-8 w-8 rounded-full border border-primary/40 bg-background flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200 shadow-sm">
+            {/* Timeline Node Marker */}
+            <div className="absolute -left-[39px] sm:-left-[51px] top-3 h-8 w-8 rounded-full border border-primary/45 bg-background flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200 shadow-sm z-10">
+              {exp.isFeatured && !prefersReducedMotion && (
+                <span className="absolute inset-0 rounded-full bg-primary/25 animate-ping opacity-40" />
+              )}
               {exp.category === "project" ? (
-                <FolderGit2 className="h-3.5 w-3.5" />
+                <FolderGit2 className="relative z-10 h-3.5 w-3.5" />
               ) : (
-                <Briefcase className="h-3.5 w-3.5" />
+                <Briefcase className="relative z-10 h-3.5 w-3.5" />
               )}
             </div>
 
-            <div
-              className={`p-6 sm:p-7 rounded-2xl border bg-background/70 backdrop-blur-xl transition-all duration-200 space-y-4 ${
-                exp.isFeatured
-                  ? "border-primary/40 ring-1 ring-primary/15 shadow-md"
-                  : "border-border/60 hover:border-primary/30 shadow-sm"
-              }`}
-            >
+            <SpotlightCard featured={exp.isFeatured} className="p-6 sm:p-7 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-border/40 pb-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -255,7 +282,7 @@ function ExperienceGroup({
                       {exp.role}
                     </h4>
                     {exp.isFeatured && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/25 font-semibold">
                         FEATURED
                       </span>
                     )}
@@ -284,24 +311,27 @@ function ExperienceGroup({
 
               <div className="space-y-2">
                 {exp.highlights.map((item, hIndex) => (
-                  <div key={hIndex} className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground">
+                  <div
+                    key={hIndex}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground"
+                  >
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-border/30 flex flex-wrap gap-1.5">
+              <div className="pt-3 border-t border-border/35 flex flex-wrap gap-1.5">
                 {exp.techStack.map((tech, tIndex) => (
                   <span
                     key={tIndex}
-                    className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-accent/50 text-foreground/80 border border-border/40"
+                    className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-accent/55 text-foreground/85 border border-border/40"
                   >
                     #{tech}
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>
@@ -310,55 +340,84 @@ function ExperienceGroup({
 }
 
 export function Experience() {
+  const prefersReducedMotion = useReducedMotion()
   const [activeTab, setActiveTab] = React.useState<FilterTab>("all")
 
-  const tabs: { id: FilterTab; label: string }[] = [
-    { id: "all", label: "All Experience" },
-    { id: "project", label: "Project-Based" },
-    { id: "job", label: "Job-Wise" },
+  const tabs: { id: FilterTab; label: string; count: number }[] = [
+    { id: "all", label: "All Experience", count: projectExperiences.length + jobExperiences.length },
+    { id: "project", label: "Project-Based", count: projectExperiences.length },
+    { id: "job", label: "Job-Wise", count: jobExperiences.length },
   ]
 
   return (
-    <section id="experience" className="relative py-24 bg-background overflow-hidden">
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-[130px] pointer-events-none" />
+    <section id="experience" aria-labelledby="experience-heading" className="relative py-24 bg-background overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[150px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-10 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-[130px] pointer-events-none"
+      />
 
       <div className="container max-w-5xl mx-auto px-4 z-10 relative">
-        <div className="flex flex-col items-center text-center space-y-4 mb-10">
-          <Badge
-            variant="outline"
-            className="px-4 py-1.5 rounded-full border-primary/30 bg-primary/5 text-primary gap-2"
+        <SectionHeader
+          headingId="experience-heading"
+          badge="Experience & Execution"
+          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
+          title={
+            <>
+              Project-Based &amp;{" "}
+              <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                Job Experience
+              </span>
+            </>
+          }
+          description="Organized across project-based deliveries and role-based engineering experience across web, CMS, full-stack, and UI/UX workflows."
+        />
+
+        <div className="flex justify-center mb-12">
+          <div
+            role="tablist"
+            aria-label="Experience filter"
+            className="inline-flex items-center p-1 rounded-xl bg-card/75 backdrop-blur-md border border-border/60 shadow-xs"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Experience & Execution</span>
-          </Badge>
-
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-            Project-Based &{" "}
-            <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-              Job Experience
-            </span>
-          </h2>
-
-          <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
-            Organized across project-based deliveries and role-based engineering experience across web, CMS, full-stack, and UI/UX workflows.
-          </p>
-
-          <div className="inline-flex items-center p-1 rounded-xl bg-accent/40 border border-border/60 mt-2">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-sm"
+                      ? "text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {tab.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="experience-filter-tab"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
+                      className="absolute inset-0 rounded-lg bg-primary shadow-sm shadow-primary/25"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                  <span
+                    className={`relative z-10 rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                      isActive
+                        ? "bg-primary-foreground/15 text-primary-foreground"
+                        : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
                 </button>
               )
             })}
@@ -368,10 +427,10 @@ export function Experience() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
             className="space-y-16"
           >
             {(activeTab === "all" || activeTab === "project") && (
@@ -396,4 +455,4 @@ export function Experience() {
       </div>
     </section>
   )
-} 
+}
