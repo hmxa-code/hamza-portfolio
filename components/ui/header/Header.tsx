@@ -55,16 +55,20 @@ export function Header() {
   })
 
   React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24)
+    let ticking = false
 
-      if (window.scrollY < 160) {
+    const updateActiveSection = () => {
+      const y = window.scrollY
+      setScrolled(y > 20)
+
+      if (y < 140) {
         setActiveSection("")
+        ticking = false
         return
       }
 
       const sections = navItems.map((item) => item.href.substring(1))
-      const scrollPosition = window.scrollY + 220
+      const scrollPosition = y + 200
 
       let matched = ""
       for (const section of sections) {
@@ -79,9 +83,17 @@ export function Header() {
         }
       }
       setActiveSection(matched)
+      ticking = false
     }
 
-    handleScroll()
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateActiveSection)
+      }
+    }
+
+    updateActiveSection()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
@@ -190,28 +202,24 @@ export function Header() {
   return (
     <>
       {/* Top Floating Glass Navigation Header */}
-      <div className="fixed top-3.5 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
         <header
           className={`relative max-w-6xl mx-auto pointer-events-auto overflow-hidden rounded-full border backdrop-blur-2xl transition-all duration-300 ${
             scrolled
-              ? "border-border/60 bg-background/85 shadow-[0_12px_40px_rgba(0,0,0,0.16)]"
-              : "border-border/40 bg-background/70 shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
+              ? "border-border/75 bg-background/88 shadow-[0_10px_32px_rgba(0,0,0,0.14)]"
+              : "border-border/50 bg-background/75 shadow-[0_6px_22px_rgba(0,0,0,0.06)]"
           }`}
         >
-          <div className="px-4 sm:px-5 h-14 flex items-center justify-between gap-3">
+          <div className="px-3.5 sm:px-5 h-13 flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand Logo */}
             <Link href="/" className="flex items-center gap-2 group relative py-1 shrink-0">
               <div className="flex flex-col">
-                <span className="font-black text-lg sm:text-xl tracking-tight leading-none group-hover:opacity-90 transition-opacity">
-                  <span className="bg-gradient-to-r from-foreground via-foreground to-foreground/75 bg-clip-text text-transparent">
-                    Dev
-                  </span>
-                  <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(var(--primary-rgb),0.4)]">
-                    .dimension
-                  </span>
+                <span className="font-black text-lg tracking-tight leading-none group-hover:opacity-90 transition-opacity">
+                  <span className="text-foreground">Dev</span>
+                  <span className="text-navy-gradient">.dimension</span>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground mt-1 tracking-wider">
+                <span className="inline-flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground mt-0.5 tracking-wider">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
@@ -224,7 +232,7 @@ export function Header() {
             {/* Desktop Navigation Links with Sliding Layout Pill */}
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-0.5 rounded-full border border-border/40 bg-accent/25 p-1 backdrop-blur-md"
+              className="hidden md:flex items-center gap-0.5 rounded-full border border-border/50 bg-accent/35 p-1 backdrop-blur-md"
             >
               {navItems.map((item) => {
                 const isActive = activeSection === item.href
@@ -232,7 +240,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`relative text-xs font-mono font-medium px-3.5 py-1.5 rounded-full transition-colors duration-200 ${
+                    className={`relative text-xs font-mono font-medium px-3 py-1.5 rounded-full transition-colors duration-200 ${
                       isActive
                         ? "text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -246,7 +254,7 @@ export function Header() {
                             ? { duration: 0 }
                             : { type: "spring", stiffness: 380, damping: 32 }
                         }
-                        className="absolute inset-0 rounded-full bg-primary shadow-[0_0_16px_rgba(var(--primary-rgb),0.35)]"
+                        className="absolute inset-0 rounded-full bg-primary shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{item.name}</span>
@@ -261,9 +269,9 @@ export function Header() {
                 type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label="Open quick command palette"
-                className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-border/50 bg-accent/30 text-[11px] font-mono text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-border/60 bg-accent/40 text-[11px] font-mono text-muted-foreground hover:text-foreground hover:border-[#264882]/50 transition-colors cursor-pointer"
               >
-                <Command className="h-3 w-3 text-primary" />
+                <Command className="h-3 w-3 text-navy-accent" />
                 <span>K</span>
               </button>
 
@@ -271,7 +279,7 @@ export function Header() {
 
               <Link
                 href="#contact"
-                className="hidden sm:inline-flex items-center justify-center rounded-full px-4 h-8.5 text-xs font-semibold gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(var(--primary-rgb),0.35)] transition-all hover:scale-[1.03] active:scale-[0.97]"
+                className="hidden sm:inline-flex items-center justify-center rounded-full px-4 h-8 text-xs font-semibold gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Let&apos;s Connect</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -283,16 +291,16 @@ export function Header() {
           <motion.div
             aria-hidden="true"
             style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
-            className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 opacity-85"
+            className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#162d59] via-[#345c9b] to-[#6f90c2] dark:from-[#3d6199] dark:via-[#6f90c2] dark:to-[#9cb7de] opacity-85"
           />
         </header>
       </div>
 
       {/* Mobile Bottom Navigation Dock */}
-      <div className="fixed bottom-3.5 inset-x-3 z-50 md:hidden pointer-events-none">
+      <div className="fixed bottom-3 inset-x-3 z-50 md:hidden pointer-events-none">
         <nav
           aria-label="Mobile navigation"
-          className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-border/55 bg-background/85 backdrop-blur-2xl shadow-[0_12px_35px_rgba(0,0,0,0.28)] px-2.5 py-2 flex items-center justify-around"
+          className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-border/65 bg-background/90 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] px-1.5 py-1.5 flex items-center justify-between gap-1"
         >
           {navItems.map((item) => {
             const Icon = item.icon
@@ -301,7 +309,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative flex flex-col items-center justify-center w-14 h-12 rounded-xl transition-colors duration-200 ${
+                className={`relative flex flex-col items-center justify-center flex-1 h-11 rounded-xl transition-colors duration-200 min-w-0 ${
                   isActive
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -316,11 +324,11 @@ export function Header() {
                         ? { duration: 0 }
                         : { type: "spring", stiffness: 400, damping: 30 }
                     }
-                    className="absolute inset-0 rounded-xl bg-primary shadow-[0_0_16px_rgba(var(--primary-rgb),0.35)]"
+                    className="absolute inset-0 rounded-xl bg-primary shadow-xs"
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4" />
-                <span className="relative z-10 text-[9px] font-mono mt-1 font-medium tracking-tight">
+                <span className="relative z-10 text-[9px] font-mono mt-0.5 font-medium tracking-tight">
                   {item.name}
                 </span>
               </Link>
@@ -337,7 +345,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
-            className="fixed inset-0 z-[70] flex items-start justify-center pt-[14vh] px-4 bg-background/70 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-start justify-center pt-[14vh] px-4 bg-background/75 backdrop-blur-md"
             onClick={() => setCmdOpen(false)}
           >
             <motion.div
@@ -349,10 +357,10 @@ export function Header() {
               exit={{ opacity: 0, scale: 0.96, y: -8 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden rounded-2xl border border-border/70 bg-card/95 backdrop-blur-2xl shadow-2xl"
+              className="w-full max-w-lg overflow-hidden rounded-2xl border border-border/75 bg-card/95 backdrop-blur-2xl shadow-2xl"
             >
               <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-3">
-                <Search className="h-4 w-4 text-primary shrink-0" />
+                <Search className="h-4 w-4 text-navy-accent shrink-0" />
                 <input
                   ref={inputRef}
                   value={query}
@@ -364,7 +372,7 @@ export function Header() {
                   type="button"
                   onClick={() => setCmdOpen(false)}
                   aria-label="Close command palette"
-                  className="rounded-lg p-1 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                  className="rounded-lg p-1 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -383,10 +391,10 @@ export function Header() {
                         key={action.id}
                         type="button"
                         onClick={action.onSelect}
-                        className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-primary/10 hover:text-primary transition-colors group cursor-pointer"
+                        className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-primary/10 hover:text-navy-accent transition-colors group cursor-pointer"
                       >
                         <span className="flex items-center gap-3 min-w-0">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary transition-colors">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/70 text-muted-foreground group-hover:border-[#264882]/40 group-hover:text-navy-accent transition-colors">
                             <Icon className="h-3.5 w-3.5" />
                           </span>
                           <span className="truncate font-medium">{action.label}</span>

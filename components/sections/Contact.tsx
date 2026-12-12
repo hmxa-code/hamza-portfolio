@@ -14,6 +14,7 @@ import {
   Copy,
   Check,
   AlertCircle,
+  ArrowUpRight,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -58,10 +59,10 @@ export const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 const QUICK_SUBJECTS = [
-  "Full-Stack SaaS / Web App",
-  "CRM & Workflow Automation",
-  "WordPress / CMS / GHL Funnel",
-  "Full-Time / Contract Role",
+  "Full-Stack / SaaS",
+  "CRM & Automation",
+  "CMS / GHL Funnel",
+  "Full-Time / Contract",
 ]
 
 export function Contact() {
@@ -125,67 +126,75 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative py-24 bg-background overflow-hidden">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative py-14 sm:py-16 bg-background border-t border-border/40 overflow-x-clip"
+    >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 right-1/3 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[160px] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-navy-radial pointer-events-none"
       />
 
       <div className="container max-w-6xl mx-auto px-4 z-10 relative">
         <SectionHeader
+          index="05 //"
           headingId="contact-heading"
           badge="Initiate Connection"
           badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
-              Let&apos;s Build Something <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                Extraordinary Together
-              </span>
+              Let&apos;s Build Something{" "}
+              <span className="text-navy-gradient">Extraordinary Together</span>
             </>
           }
           description="Have a project in mind, an opportunity to discuss, or just want to connect? Reach out directly or fill in the form below."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Direct Channels */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left Column: Direct Channels + Availability & Socials */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-6"
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex flex-col gap-4"
           >
-            <SpotlightCard className="p-6 sm:p-7 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span>AVAILABLE FOR NEW PROJECTS</span>
+            <SpotlightCard className="flex-1 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>AVAILABLE FOR NEW PROJECTS</span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+                    Direct Channels
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1">
+                    Email or call directly for inquiries regarding full-stack architecture, contract roles, or freelance builds.
+                  </p>
+                </div>
               </div>
 
-              <h3 className="text-xl font-bold tracking-tight">Direct Channels</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Feel free to email or call directly for immediate inquiries regarding full-stack architecture, contract roles, or freelance work.
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-accent/30 hover:bg-primary/10 hover:border-primary/40 transition-all text-sm group/item">
+              <div className="space-y-2.5">
+                {/* Email Row */}
+                <div className="flex items-center justify-between gap-2.5 p-3 rounded-xl border border-border/65 bg-muted/35 hover:bg-muted/65 hover:border-[#264882]/45 dark:hover:border-[#6f90c2]/45 transition-all text-sm group/item">
                   <a
                     href="mailto:forwork.hs2@gmail.com"
-                    className="flex items-center gap-3.5 min-w-0 flex-1"
+                    className="flex items-center gap-3 min-w-0 flex-1"
                   >
-                    <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground transition-colors shrink-0">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-[#264882]/20 dark:border-[#6f90c2]/25 text-navy-accent group-hover/item:bg-primary group-hover/item:text-white group-hover/item:border-transparent transition-colors shrink-0">
                       <Mail className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-mono text-muted-foreground">EMAIL ADDRESS</p>
-                      <p className="font-semibold text-foreground font-mono truncate">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                        Email Address
+                      </p>
+                      <p className="font-semibold text-foreground font-mono truncate text-xs sm:text-sm">
                         forwork.hs2@gmail.com
                       </p>
                     </div>
@@ -194,7 +203,7 @@ export function Contact() {
                     type="button"
                     onClick={(e) => handleCopy(e, "email", "forwork.hs2@gmail.com")}
                     aria-label="Copy email address"
-                    className="p-1.5 rounded-lg border border-border/50 bg-background/70 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors shrink-0 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/65 bg-background text-muted-foreground hover:text-navy-accent hover:border-[#264882]/45 transition-colors shrink-0 cursor-pointer"
                   >
                     {copiedField === "email" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -204,17 +213,20 @@ export function Contact() {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/50 bg-accent/30 hover:bg-primary/10 hover:border-primary/40 transition-all text-sm group/item">
+                {/* Phone Row */}
+                <div className="flex items-center justify-between gap-2.5 p-3 rounded-xl border border-border/65 bg-muted/35 hover:bg-muted/65 hover:border-[#264882]/45 dark:hover:border-[#6f90c2]/45 transition-all text-sm group/item">
                   <a
                     href="tel:+923485391514"
-                    className="flex items-center gap-3.5 min-w-0 flex-1"
+                    className="flex items-center gap-3 min-w-0 flex-1"
                   >
-                    <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground transition-colors shrink-0">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-[#264882]/20 dark:border-[#6f90c2]/25 text-navy-accent group-hover/item:bg-primary group-hover/item:text-white group-hover/item:border-transparent transition-colors shrink-0">
                       <Phone className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-mono text-muted-foreground">PHONE / WHATSAPP</p>
-                      <p className="font-semibold text-foreground font-mono truncate">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                        Phone / WhatsApp
+                      </p>
+                      <p className="font-semibold text-foreground font-mono truncate text-xs sm:text-sm">
                         +92 348 5391514
                       </p>
                     </div>
@@ -223,7 +235,7 @@ export function Contact() {
                     type="button"
                     onClick={(e) => handleCopy(e, "phone", "+92 348 5391514")}
                     aria-label="Copy phone number"
-                    className="p-1.5 rounded-lg border border-border/50 bg-background/70 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors shrink-0 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/65 bg-background text-muted-foreground hover:text-navy-accent hover:border-[#264882]/45 transition-colors shrink-0 cursor-pointer"
                   >
                     {copiedField === "phone" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -233,13 +245,16 @@ export function Contact() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-3.5 p-3 rounded-xl border border-border/50 bg-accent/30 text-sm">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                {/* Location Row */}
+                <div className="flex items-center gap-3 p-3 rounded-xl border border-border/65 bg-muted/35 text-sm">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-[#264882]/20 dark:border-[#6f90c2]/25 text-navy-accent shrink-0">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono text-muted-foreground">LOCATION</p>
-                    <p className="font-semibold text-foreground font-mono">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                      Location
+                    </p>
+                    <p className="font-semibold text-foreground font-mono text-xs sm:text-sm">
                       Karachi, Sindh, Pakistan
                     </p>
                   </div>
@@ -247,63 +262,59 @@ export function Contact() {
               </div>
             </SpotlightCard>
 
-            {/* Social Buttons */}
-            <SpotlightCard className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            {/* Social & Response Card */}
+            <SpotlightCard className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                <Clock className="h-4 w-4 text-primary shrink-0" />
-                <span>Typical response time: &lt; 12 hours</span>
+                <Clock className="h-4 w-4 text-navy-accent shrink-0" />
+                <span>Response time: &lt; 12 hrs</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Button
-                  asChild
-                  size="icon"
-                  variant="outline"
-                  className="h-9 w-9 rounded-xl border-border/60 hover:border-primary hover:text-primary"
+                <a
+                  href="https://github.com/WorkForUse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-muted/40 text-xs font-mono font-medium text-foreground hover:border-[#264882]/50 hover:bg-primary hover:text-white transition-colors"
                 >
-                  <a
-                    href="https://github.com/WorkForUse"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
-                  >
-                    <GithubIcon className="h-4 w-4" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="icon"
-                  variant="outline"
-                  className="h-9 w-9 rounded-xl border-border/60 hover:border-primary hover:text-primary"
+                  <GithubIcon className="h-3.5 w-3.5" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-70" />
+                </a>
+                <a
+                  href="https://linkedin.com/in/mhmzashahid1921"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-muted/40 text-xs font-mono font-medium text-foreground hover:border-[#264882]/50 hover:bg-primary hover:text-white transition-colors"
                 >
-                  <a
-                    href="https://linkedin.com/in/mhmzashahid1921"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn Profile"
-                  >
-                    <LinkedinIcon className="h-4 w-4" />
-                  </a>
-                </Button>
+                  <LinkedinIcon className="h-3.5 w-3.5" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-70" />
+                </a>
               </div>
             </SpotlightCard>
           </motion.div>
 
-          {/* Form Side */}
+          {/* Right Column: Form Card */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.38, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <SpotlightCard className="p-6 sm:p-8 shadow-xl">
-              <div className="flex items-center justify-between border-b border-border/45 pb-4 mb-6">
+            <SpotlightCard className="h-full p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+              <div className="flex items-center justify-between border-b border-border/50 pb-3.5 mb-4">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-5 w-5 text-primary" />
-                  <h3 className="text-lg font-bold">Send Message</h3>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-navy-accent border border-[#264882]/20 dark:border-[#6f90c2]/25">
+                    <MessageSquare className="h-4 w-4" />
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight">Send Message</h3>
                 </div>
-                <span className="text-xs font-mono text-muted-foreground">Secure Transmission</span>
+                <span className="text-[11px] font-mono text-muted-foreground px-2.5 py-0.5 rounded-full bg-muted/60 border border-border/50">
+                  Secure Transmission
+                </span>
               </div>
 
               <AnimatePresence mode="wait">
@@ -313,7 +324,7 @@ export function Contact() {
                     initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    className="py-12 flex flex-col items-center text-center space-y-4"
+                    className="py-10 flex flex-col items-center text-center space-y-4 my-auto"
                   >
                     <div className="p-3 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                       <CheckCircle2 className="h-10 w-10" />
@@ -326,7 +337,7 @@ export function Contact() {
                       onClick={() => setIsSubmitted(false)}
                       variant="outline"
                       size="sm"
-                      className="rounded-full mt-4"
+                      className="rounded-full mt-2"
                     >
                       Send Another Message
                     </Button>
@@ -337,109 +348,111 @@ export function Contact() {
                     initial={prefersReducedMotion ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
                     onSubmit={handleSubmit}
-                    className="space-y-4"
+                    className="space-y-4 flex-1 flex flex-col justify-between"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="name"
+                            className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+                          >
+                            Your Name
+                          </label>
+                          <input
+                            id="name"
+                            name="from_name"
+                            required
+                            type="text"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/35 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                            placeholder="e.g. John Doe"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="email"
+                            className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+                          >
+                            Your Email
+                          </label>
+                          <input
+                            id="email"
+                            name="from_email"
+                            required
+                            type="email"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/35 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                            placeholder="e.g. john@company.com"
+                          />
+                        </div>
+                      </div>
+
                       <div className="space-y-1.5">
                         <label
-                          htmlFor="name"
-                          className="text-xs font-mono font-semibold text-muted-foreground"
+                          htmlFor="subject"
+                          className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
                         >
-                          YOUR NAME
+                          Project / Inquiry Type
                         </label>
+                        <div className="flex flex-wrap gap-1.5 pb-1">
+                          {QUICK_SUBJECTS.map((topic) => (
+                            <button
+                              key={topic}
+                              type="button"
+                              onClick={() => setSubjectValue(topic)}
+                              className={`text-[11px] font-mono px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
+                                subjectValue === topic
+                                  ? "border-transparent bg-primary text-primary-foreground font-semibold"
+                                  : "border-border/70 bg-muted/45 text-muted-foreground hover:text-foreground hover:border-[#264882]/45"
+                              }`}
+                            >
+                              {topic}
+                            </button>
+                          ))}
+                        </div>
                         <input
-                          id="name"
-                          name="from_name"
+                          id="subject"
+                          name="subject"
                           required
                           type="text"
-                          className="w-full px-4 py-2.5 rounded-xl border border-border/60 bg-background/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium"
-                          placeholder="e.g. John Doe"
+                          value={subjectValue}
+                          onChange={(e) => setSubjectValue(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/35 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                          placeholder="e.g. Full-Stack Web Development / SaaS CRM"
                         />
                       </div>
 
                       <div className="space-y-1.5">
                         <label
-                          htmlFor="email"
-                          className="text-xs font-mono font-semibold text-muted-foreground"
+                          htmlFor="message"
+                          className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
                         >
-                          YOUR EMAIL
+                          Message Details
                         </label>
-                        <input
-                          id="email"
-                          name="from_email"
+                        <textarea
+                          id="message"
+                          name="message"
                           required
-                          type="email"
-                          className="w-full px-4 py-2.5 rounded-xl border border-border/60 bg-background/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium"
-                          placeholder="e.g. john@company.com"
+                          rows={4}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/35 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium resize-none"
+                          placeholder="Tell me about your project scope, timeline, or requirements..."
                         />
                       </div>
-                    </div>
 
-                    <div className="space-y-2">
-                      <label
-                        htmlFor="subject"
-                        className="text-xs font-mono font-semibold text-muted-foreground"
-                      >
-                        PROJECT / INQUIRY TYPE
-                      </label>
-                      <div className="flex flex-wrap gap-1.5">
-                        {QUICK_SUBJECTS.map((topic) => (
-                          <button
-                            key={topic}
-                            type="button"
-                            onClick={() => setSubjectValue(topic)}
-                            className={`text-[11px] font-mono px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
-                              subjectValue === topic
-                                ? "border-primary bg-primary/15 text-primary font-semibold"
-                                : "border-border/50 bg-muted/40 text-muted-foreground hover:text-foreground hover:border-primary/35"
-                            }`}
+                      <AnimatePresence>
+                        {errorMsg && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            className="flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive"
                           >
-                            {topic}
-                          </button>
-                        ))}
-                      </div>
-                      <input
-                        id="subject"
-                        name="subject"
-                        required
-                        type="text"
-                        value={subjectValue}
-                        onChange={(e) => setSubjectValue(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-border/60 bg-background/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium"
-                        placeholder="e.g. Full-Stack Web Development / SaaS CRM"
-                      />
+                            <AlertCircle className="h-4 w-4 shrink-0" />
+                            <span>{errorMsg}</span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="message"
-                        className="text-xs font-mono font-semibold text-muted-foreground"
-                      >
-                        MESSAGE DETAILS
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        required
-                        rows={4}
-                        className="w-full px-4 py-2.5 rounded-xl border border-border/60 bg-background/60 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium resize-none"
-                        placeholder="Tell me about your project scope, timeline, or requirements..."
-                      />
-                    </div>
-
-                    <AnimatePresence>
-                      {errorMsg && (
-                        <motion.div
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          className="flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive"
-                        >
-                          <AlertCircle className="h-4 w-4 shrink-0" />
-                          <span>{errorMsg}</span>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
 
                     <Button
                       type="submit"

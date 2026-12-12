@@ -104,7 +104,7 @@ function SkillLogoBadge({ src, alt }: LogoBadgeItem) {
     return (
       <span
         title={alt}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary shadow-2xs"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 dark:border-[#6f90c2]/25 bg-primary/10 text-navy-accent shadow-2xs"
       >
         <Code2 className="h-4 w-4" />
       </span>
@@ -426,52 +426,50 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative overflow-hidden bg-background py-20 sm:py-24"
+      className="relative overflow-x-clip bg-background py-14 sm:py-16 border-t border-border/35"
     >
-      {/* Subtle Ambient Accents */}
+      {/* Calm Navy Ambient Accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-0 h-80 w-80 rounded-full bg-primary/10 blur-[140px]"
+        className="pointer-events-none absolute top-20 right-0 h-80 w-80 bg-navy-radial"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-[130px]"
+        className="pointer-events-none absolute bottom-10 left-0 h-72 w-72 bg-navy-radial"
       />
 
       <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
+          index="02 //"
           headingId="skills-heading"
           badge="Technical Stack"
           badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
-              Tools &amp;{" "}
-              <span className="bg-gradient-to-r from-primary via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                Capabilities
-              </span>
+              Tools &amp; <span className="text-navy-gradient">Capabilities</span>
             </>
           }
           description="Full-stack web and mobile engineering alongside CMS platforms, CRM funnels, and UI workflows."
         />
 
         {/* Top Horizontal Category Bar with Animated Pill & Toggle Menu */}
-        <div className="mb-6 rounded-2xl border border-border/60 bg-card/75 p-2 backdrop-blur-xl shadow-xs">
+        <div className="mb-4 rounded-2xl border border-border/65 bg-card/90 p-1.5 shadow-xs">
           <div className="flex items-center justify-between gap-2">
             <AnimatePresence mode="wait" initial={false}>
               {menuOpen ? (
                 <motion.div
                   key="expanded-rail"
-                  initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -8 }}
-                  transition={{ duration: 0.18 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -6 }}
+                  transition={{ duration: 0.16 }}
                   className="flex min-w-0 flex-1 items-center gap-1.5"
                 >
                   <button
                     type="button"
                     onClick={() => scrollRail("left")}
                     aria-label="Scroll categories left"
-                    className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-background/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground md:inline-flex cursor-pointer"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:border-[#264882]/45 hover:text-foreground md:inline-flex cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -480,7 +478,7 @@ export function Skills() {
                     ref={railRef}
                     role="tablist"
                     aria-label="Skill categories"
-                    className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
+                    className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto no-scrollbar py-0.5"
                   >
                     {allTabs.map((tab) => {
                       const Icon = tab.icon
@@ -493,7 +491,7 @@ export function Skills() {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => setActiveTab(tab.id)}
-                          className={`relative inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
+                          className={`relative inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
                             isActive
                               ? "text-primary-foreground"
                               : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -507,12 +505,12 @@ export function Skills() {
                                   ? { duration: 0 }
                                   : { type: "spring", stiffness: 380, damping: 32 }
                               }
-                              className="absolute inset-0 rounded-xl bg-primary shadow-sm shadow-primary/25"
+                              className="absolute inset-0 rounded-xl bg-primary shadow-xs"
                             />
                           )}
                           <Icon
-                            className={`relative z-10 h-4 w-4 shrink-0 ${
-                              isActive ? "text-primary-foreground" : "text-primary"
+                            className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
+                              isActive ? "text-primary-foreground" : "text-navy-accent"
                             }`}
                           />
                           <span className="relative z-10 sm:hidden">{tab.shortLabel}</span>
@@ -535,7 +533,7 @@ export function Skills() {
                     type="button"
                     onClick={() => scrollRail("right")}
                     aria-label="Scroll categories right"
-                    className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-background/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground md:inline-flex cursor-pointer"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:border-[#264882]/45 hover:text-foreground md:inline-flex cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -543,13 +541,13 @@ export function Skills() {
               ) : (
                 <motion.div
                   key="collapsed-rail"
-                  initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -8 }}
-                  transition={{ duration: 0.18 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -6 }}
+                  transition={{ duration: 0.16 }}
                   className="flex min-w-0 flex-1 items-center gap-2 px-2"
                 >
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary sm:text-sm">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-primary/10 px-3 py-1 text-xs font-medium text-navy-accent sm:text-sm">
                     <ActiveTabIcon className="h-4 w-4 shrink-0" />
                     <span>{activeTabMeta.label}</span>
                     <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px]">
@@ -567,16 +565,16 @@ export function Skills() {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-border/60 bg-background/80 px-3 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-accent/60 cursor-pointer"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border border-border/60 bg-background/80 px-3 text-xs font-medium text-foreground transition-colors hover:border-[#264882]/45 hover:bg-accent/60 cursor-pointer"
             >
               {menuOpen ? (
                 <>
-                  <PanelTopClose className="h-3.5 w-3.5 text-primary" />
+                  <PanelTopClose className="h-3.5 w-3.5 text-navy-accent" />
                   <span>Hide Menu</span>
                 </>
               ) : (
                 <>
-                  <PanelTopOpen className="h-3.5 w-3.5 text-primary" />
+                  <PanelTopOpen className="h-3.5 w-3.5 text-navy-accent" />
                   <span>Show Menu</span>
                 </>
               )}
@@ -585,10 +583,10 @@ export function Skills() {
         </div>
 
         {/* Compact Active Strip Banner */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/55 bg-card/60 px-4 py-3 backdrop-blur-md">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/85 px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-              <ActiveIcon className="h-4 w-4" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 dark:border-[#6f90c2]/25 bg-primary/10 text-navy-accent">
+              <ActiveIcon className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
@@ -617,27 +615,27 @@ export function Skills() {
         <AnimatePresence mode="wait">
           <motion.div
             key={String(activeTab)}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5"
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {visibleSkills.map((skill, idx) => (
               <motion.div
                 key={`${skill.groupLabel}-${skill.id}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.985 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
-                  duration: 0.3,
-                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.04, 0.35),
+                  duration: 0.28,
+                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.035, 0.3),
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <SpotlightCard className="h-full p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-0.5">
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2.5">
+                <SpotlightCard className="h-full p-4 sm:p-5 flex flex-col justify-between hover:-translate-y-0.5">
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 flex-1 items-center gap-2.5">
                         <div className="flex shrink-0 items-center gap-1.5">
                           {skill.logos.map((logo) => (
                             <SkillLogoBadge
@@ -647,17 +645,17 @@ export function Skills() {
                             />
                           ))}
                         </div>
-                        <h4 className="text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                        <h4 className="text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-navy-accent truncate sm:whitespace-normal">
                           {skill.name}
                         </h4>
                       </div>
 
-                      <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-primary sm:text-[11px]">
+                      <span className="shrink-0 rounded-full border border-[#264882]/25 dark:border-[#6f90c2]/25 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-navy-accent">
                         {skill.level}
                       </span>
                     </div>
 
-                    <ul className="space-y-2 border-t border-border/40 pt-3.5">
+                    <ul className="space-y-1.5 border-t border-border/45 pt-3">
                       {skill.features.map((feature) => (
                         <li
                           key={feature}
@@ -670,12 +668,12 @@ export function Skills() {
                     </ul>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-border/40 pt-3 font-mono text-[11px] text-muted-foreground">
+                  <div className="mt-4 flex items-center justify-between border-t border-border/45 pt-2.5 font-mono text-[11px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
-                      <Layers className="h-3.5 w-3.5 text-primary" />
+                      <Layers className="h-3.5 w-3.5 text-navy-accent" />
                       <span>{isAllSelected ? skill.groupLabel : "Hands-On"}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-emerald-500">
+                    <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       Active
                     </span>

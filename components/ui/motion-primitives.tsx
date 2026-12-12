@@ -20,12 +20,12 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Interactive glassmorphic card with pointer-tracking radial spotlight sheen.
+ * High-FPS architectural card with lightweight pointer-tracking navy sheen (no heavy backdrop-blur during scroll).
  */
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(var(--primary-rgb), 0.14)",
+  spotlightColor = "var(--spotlight-tint)",
   featured = false,
   onMouseMove,
   onMouseLeave,
@@ -54,7 +54,7 @@ export function SpotlightCard({
     onMouseLeave?.(e)
   }
 
-  const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`
+  const spotlightBg = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`
 
   return (
     <div
@@ -62,10 +62,10 @@ export function SpotlightCard({
       onMouseEnter={handlePointerEnter}
       onMouseLeave={handlePointerLeave}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border bg-card/75 backdrop-blur-xl transition-all duration-300",
+        "group relative overflow-hidden rounded-2xl border bg-card/95 transition-[border-color,box-shadow,transform] duration-200",
         featured
-          ? "border-primary/45 ring-1 ring-primary/20 shadow-[0_8px_30px_rgba(var(--primary-rgb),0.12)]"
-          : "border-border/65 hover:border-primary/40 shadow-xs hover:shadow-lg",
+          ? "border-[#264882]/40 dark:border-[#5b7db1]/40 ring-1 ring-[#264882]/15 dark:ring-[#5b7db1]/20 shadow-[0_6px_24px_rgba(var(--primary-rgb),0.09)]"
+          : "border-border/75 hover:border-[#264882]/40 dark:hover:border-[#6f90c2]/40 shadow-xs hover:shadow-md",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ export function SpotlightCard({
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             background: spotlightBg,
             opacity: hovered ? 1 : 0,
@@ -85,7 +85,7 @@ export function SpotlightCard({
       {/* Subtle top-edge highlight hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5b7db1]/45 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
       />
 
       <div className="relative z-10 h-full">{children}</div>
@@ -94,6 +94,7 @@ export function SpotlightCard({
 }
 
 interface SectionHeaderProps {
+  index?: string
   badge: string
   badgeIcon?: React.ReactNode
   title: React.ReactNode
@@ -102,9 +103,10 @@ interface SectionHeaderProps {
 }
 
 /**
- * Consistent animated section header with eyebrow badge and staggered reveal.
+ * Compact, executive section header with numbered architectural eyebrow.
  */
 export function SectionHeader({
+  index,
   badge,
   badgeIcon,
   title,
@@ -115,16 +117,19 @@ export function SectionHeader({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center text-center space-y-4 mb-12 sm:mb-14"
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center text-center space-y-2.5 mb-8 sm:mb-10"
     >
       <Badge
         variant="outline"
-        className="px-4 py-1.5 rounded-full border-primary/30 bg-primary/5 text-primary gap-2 shadow-[0_0_20px_rgba(var(--primary-rgb),0.08)]"
+        className="px-3.5 py-1 rounded-full border-[#264882]/30 dark:border-[#6f90c2]/30 bg-primary/8 text-navy-accent gap-2"
       >
+        {index && (
+          <span className="font-mono text-[10px] opacity-70">{index}</span>
+        )}
         {badgeIcon}
         <span className="font-mono text-[11px] uppercase tracking-wider font-semibold">
           {badge}
@@ -133,12 +138,12 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.1]"
+        className="text-2xl sm:text-4xl font-black tracking-tight leading-[1.12]"
       >
         {title}
       </h2>
 
-      <p className="text-muted-foreground max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed">
+      <p className="text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed">
         {description}
       </p>
     </motion.div>
@@ -174,7 +179,7 @@ export function AnimatedCounter({ value, className }: AnimatedCounterProps) {
     if (!isInView) return
 
     const controls = animate(0, targetNum, {
-      duration: 1.1,
+      duration: 0.9,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
         setDisplay(`${Math.round(latest)}${suffix}`)
