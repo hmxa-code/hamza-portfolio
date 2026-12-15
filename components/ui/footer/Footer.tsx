@@ -93,7 +93,7 @@ export function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="footer-dock-clearance relative overflow-x-clip border-t border-border/55 bg-background pt-10 sm:pt-14"
+      className="footer-dock-clearance relative overflow-x-clip border-t border-border/55 bg-background pt-7 sm:pt-10"
     >
       <div
         aria-hidden="true"
@@ -122,14 +122,6 @@ export function Footer() {
               business CRMs, and high-converting web systems.
             </p>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 py-1 font-mono text-[11px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Operational
-              </span>
-              <span aria-hidden="true" className="text-border">•</span>
-              <span>{karachiTime ? `PKT ${karachiTime}` : "UTC+5"}</span>
-            </div>
           </div>
 
           {/* Sitemap Navigation */}
@@ -231,7 +223,7 @@ export function Footer() {
         <div className="footer-reveal flex flex-col items-center justify-between gap-2.5 border-t border-border/45 pt-5 font-mono text-[11px] text-muted-foreground sm:flex-row">
           <span>© {year} Hamza Shahid. All rights reserved.</span>
           <span className="inline-flex items-center gap-2 text-foreground/80">
-            <span>Crafted with</span>
+            <span>Made with</span>
             <span className="inline-flex items-center gap-1 text-navy-accent">
               <BrandGlyph slug="nextjs" className="h-3.5 w-3.5" />
               Next.js

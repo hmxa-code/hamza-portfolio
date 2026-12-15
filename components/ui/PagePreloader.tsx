@@ -4,10 +4,6 @@ import * as React from "react"
 import { gsap } from "gsap"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 
-/**
- * Enterprise architectural preloader that plays smoothly on page load/refresh
- * and wipes upward to reveal the hero stage. Respects prefers-reduced-motion.
- */
 export function PagePreloader() {
   const prefersReducedMotion = useReducedMotion()
   const [visible, setVisible] = React.useState(true)
@@ -132,7 +128,7 @@ export function PagePreloader() {
                   <span>Initializing System</span>
                 </span>
                 <span className="tabular-nums text-foreground font-semibold">
-                  {String(progress).padStart(3, "0")}%
+                  {String(progress).padStart(1, "0")}%
                 </span>
               </div>
             </div>

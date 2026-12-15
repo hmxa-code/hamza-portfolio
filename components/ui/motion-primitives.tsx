@@ -127,7 +127,7 @@ export function SectionHeader({
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "flex flex-col items-center text-center space-y-2.5 mb-7 sm:mb-9",
+        "flex flex-col items-center text-center space-y-2.5 mb-5 sm:mb-6",
         className
       )}
     >

@@ -38,7 +38,6 @@ interface Project {
   tags: string[]
   liveUrl?: string
   isFeatured?: boolean
-  wideInAll?: boolean
   linkComingSoon?: boolean
   metrics: string
   subLinks?: { name: string; url: string }[]
@@ -93,8 +92,22 @@ const projectsData: Project[] = [
     tags: ["Next.js", "NestJS", "TypeScript", "Redis", "shadcn/ui", "AWS S3", "Docker"],
     liveUrl: "https://www.recommendas.com/",
     isFeatured: true,
-    wideInAll: true,
     metrics: "Production SaaS",
+  },
+  {
+    id: "aura-voyage-travel",
+    title: "AuraVoyage Travel Website",
+    filterGroup: "saas",
+    brandSlug: "nextjs",
+    logoAlt: "Next.js Logo",
+    categoryLabel: "Next.js + GSAP",
+    clientLabel: "Practice Project",
+    description:
+      "Luxury travel practice project with flight, hotel, car rental and visa booking sections, destination packages, testimonials, FAQ and a bespoke itinerary form.",
+    scopeSummary: "Full travel booking landing page with animated sections and booking search UI",
+    tags: ["Next.js", "shadcn/ui", "Tailwind CSS", "GSAP", "TypeScript", "Vercel"],
+    liveUrl: "https://travel-website-xcore2.vercel.app/",
+    metrics: "Practice Project",
   },
   {
     id: "wholcure-crm",
@@ -216,7 +229,6 @@ const projectsData: Project[] = [
     tags: ["GoHighLevel (GHL)", "Landing Pages", "CRM Funnels", "Lead Capture"],
     liveUrl: "https://cdlprodriver.com/home",
     isFeatured: true,
-    wideInAll: true,
     metrics: "5 Live Pages",
     subLinks: [
       { name: "Pegasus CDL", url: "https://www.pegasus.partnerscdl.com/home-page-638504" },
@@ -420,8 +432,8 @@ export function Projects() {
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
-              const spanWide = activeFilter === "all" && project.wideInAll
-              const visibleTags = project.tags.slice(0, spanWide ? 6 : 4)
+              const showHighlights = Boolean(project.highlights?.length)
+              const visibleTags = project.tags.slice(0, showHighlights ? 6 : 4)
               const extraTagsCount = project.tags.length - visibleTags.length
 
               return (
@@ -436,7 +448,7 @@ export function Projects() {
                     delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`h-full ${spanWide ? "md:col-span-2 lg:col-span-2" : ""}`}
+                  className="h-full"
                 >
                   <SpotlightCard
                     featured={project.isFeatured}
@@ -480,7 +492,7 @@ export function Projects() {
                         </div>
 
                         {/* Wide Card Highlights / SubLinks / Structured Scope Strip */}
-                        {spanWide && project.highlights ? (
+                        {showHighlights && project.highlights ? (
                           <div className="space-y-2 pt-0.5">
                             <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2">
                               {project.highlights.map((hl) => (
@@ -491,7 +503,7 @@ export function Projects() {
                                   <p className="text-[9px] font-mono uppercase tracking-wider text-muted-foreground">
                                     {hl.label}
                                   </p>
-                                  <p className="text-xs font-semibold text-foreground mt-0.5 truncate">
+                                  <p className="text-xs font-semibold text-foreground mt-0.5 leading-snug">
                                     {hl.value}
                                   </p>
                                 </div>
