@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import {
   ExternalLink,
@@ -13,47 +15,20 @@ import {
   Code2,
   Globe,
   Zap,
-  Layers,
-  Server,
-  Briefcase,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { BrandGlyph, BrandTile } from "@/components/ui/brand-icon"
 import { SpotlightCard, SectionHeader } from "@/components/ui/motion-primitives"
+import { type BrandSlug } from "@/lib/brand-logos"
 
 type FilterGroup = "all" | "saas" | "cms" | "funnels"
-
-type PlatformKind =
-  | "nextjs"
-  | "wordpress"
-  | "squarespace"
-  | "wix"
-  | "ghl"
-  | "hugo"
-
-const PLATFORM_LOGOS = {
-  wordpress:
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREZPes2yr1K6gkrm6TyAJ96OCxBvFI5beIqdP8vD43GA&s=10",
-  squarespace:
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjJ5F_V2-l4bT6kzgQtg1vr5qc9wYFIooJJXfeLmno_Q&s=10",
-  wix:
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLeLkN_tIvRUxCqn_SFKO9N7yRQ96_P4JqcUYRBc52Wg&s=10",
-  ghl:
-    "https://wasifahmed.dev/wp-content/uploads/2026/06/Wasif-Ahmed-Portfolio-Slder-Img-11.png",
-  react:
-    "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/1200/external-react-a-javascript-library-for-building-user-interfaces-logo-bold-tal-revivo.jpg",
-  nextjs:
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRwvpQsSozNuhP8KxlOYtEoXrrJWq59frcD4W95rKISw&s=10",
-  jamstack:
-    "https://static.wixstatic.com/media/1fe0aa_6a82e3074ef24a77a133210d7fd5814a~mv2.png/v1/fit/w_2500,h_1330,al_c/1fe0aa_6a82e3074ef24a77a133210d7fd5814a~mv2.png",
-} as const
 
 interface Project {
   id: string
   title: string
   filterGroup: Exclude<FilterGroup, "all">
-  platform: PlatformKind
-  logoUrl: string
+  brandSlug: BrandSlug
   logoAlt: string
   categoryLabel: string
   clientLabel: string
@@ -70,19 +45,15 @@ interface Project {
 }
 
 function TabLogo({
-  src,
-  alt,
+  brandSlug,
   fallback: FallbackIcon,
   isActive,
 }: {
-  src?: string
-  alt: string
+  brandSlug?: BrandSlug
   fallback: React.ElementType
   isActive: boolean
 }) {
-  const [failed, setFailed] = React.useState(false)
-
-  if (!src || failed) {
+  if (!brandSlug) {
     return (
       <FallbackIcon
         className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
@@ -93,57 +64,12 @@ function TabLogo({
   }
 
   return (
-    <span className="relative z-10 inline-flex h-4 w-4 items-center justify-center rounded-full bg-white p-0.5 overflow-hidden shrink-0">
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className="h-full w-full object-contain"
-      />
-    </span>
-  )
-}
-
-function PlatformIconBadge({
-  platform,
-  logoUrl,
-  logoAlt,
-}: {
-  platform: PlatformKind
-  logoUrl?: string
-  logoAlt?: string
-}) {
-  const [failed, setFailed] = React.useState(false)
-
-  const fallbackMap: Record<PlatformKind, React.ElementType> = {
-    nextjs: Code2,
-    wordpress: Globe,
-    squarespace: Layers,
-    wix: Briefcase,
-    ghl: Zap,
-    hugo: Server,
-  }
-  const FallbackIcon = fallbackMap[platform]
-
-  if (!logoUrl || failed) {
-    return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-navy-accent border border-[#264882]/25 dark:border-[#6f90c2]/25 shrink-0">
-        <FallbackIcon className="h-3.5 w-3.5" />
-      </span>
-    )
-  }
-
-  return (
-    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white p-1 border border-border/55 shadow-xs shrink-0 overflow-hidden">
-      <img
-        src={logoUrl}
-        alt={logoAlt ?? "Platform logo"}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className="h-full w-full object-contain"
-      />
-    </span>
+    <BrandGlyph
+      slug={brandSlug}
+      className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
+        isActive ? "text-primary-foreground" : "text-navy-accent"
+      }`}
+    />
   )
 }
 
@@ -152,8 +78,7 @@ const projectsData: Project[] = [
     id: "recommendas",
     title: "Recommendas Platform",
     filterGroup: "saas",
-    platform: "nextjs",
-    logoUrl: PLATFORM_LOGOS.react,
+    brandSlug: "react",
     logoAlt: "React & Next.js Logo",
     categoryLabel: "React / Next.js SaaS",
     clientLabel: "ASA Global Digital",
@@ -175,8 +100,7 @@ const projectsData: Project[] = [
     id: "wholcure-crm",
     title: "Wholcure CRM Platform",
     filterGroup: "saas",
-    platform: "nextjs",
-    logoUrl: PLATFORM_LOGOS.nextjs,
+    brandSlug: "nextjs",
     logoAlt: "Next.js Logo",
     categoryLabel: "Next.js Enterprise CRM",
     clientLabel: "Wholcure",
@@ -192,8 +116,7 @@ const projectsData: Project[] = [
     id: "coremedix-health",
     title: "CoreMedix Health",
     filterGroup: "cms",
-    platform: "wordpress",
-    logoUrl: PLATFORM_LOGOS.wordpress,
+    brandSlug: "wordpress",
     logoAlt: "WordPress Logo",
     categoryLabel: "WordPress",
     clientLabel: "Nash IT Solutions",
@@ -208,8 +131,7 @@ const projectsData: Project[] = [
     id: "umairix",
     title: "Umairix",
     filterGroup: "cms",
-    platform: "wordpress",
-    logoUrl: PLATFORM_LOGOS.wordpress,
+    brandSlug: "wordpress",
     logoAlt: "WordPress Logo",
     categoryLabel: "WordPress",
     clientLabel: "ProxDigi",
@@ -224,8 +146,7 @@ const projectsData: Project[] = [
     id: "sun-profaction",
     title: "SunPower / Profaction PK",
     filterGroup: "cms",
-    platform: "wordpress",
-    logoUrl: PLATFORM_LOGOS.wordpress,
+    brandSlug: "wordpress",
     logoAlt: "WordPress Logo",
     categoryLabel: "WordPress",
     clientLabel: "Nash IT Solutions",
@@ -240,8 +161,7 @@ const projectsData: Project[] = [
     id: "champions-karachi",
     title: "Champions Karachi",
     filterGroup: "cms",
-    platform: "wordpress",
-    logoUrl: PLATFORM_LOGOS.wordpress,
+    brandSlug: "wordpress",
     logoAlt: "WordPress Logo",
     categoryLabel: "WordPress",
     clientLabel: "Nash IT Solutions",
@@ -256,8 +176,7 @@ const projectsData: Project[] = [
     id: "raw-building-group",
     title: "Raw Building Group",
     filterGroup: "cms",
-    platform: "squarespace",
-    logoUrl: PLATFORM_LOGOS.squarespace,
+    brandSlug: "squarespace",
     logoAlt: "Squarespace Logo",
     categoryLabel: "Squarespace",
     clientLabel: "Nozentra",
@@ -272,8 +191,7 @@ const projectsData: Project[] = [
     id: "mysolectric",
     title: "MySolectric",
     filterGroup: "cms",
-    platform: "wix",
-    logoUrl: PLATFORM_LOGOS.wix,
+    brandSlug: "wix",
     logoAlt: "Wix Logo",
     categoryLabel: "Wix",
     clientLabel: "Nozentra",
@@ -288,8 +206,7 @@ const projectsData: Project[] = [
     id: "ghl-cdl-ecosystem",
     title: "CDL & Driving Schools Funnel Pages",
     filterGroup: "funnels",
-    platform: "ghl",
-    logoUrl: PLATFORM_LOGOS.ghl,
+    brandSlug: "ghl",
     logoAlt: "GoHighLevel Logo",
     categoryLabel: "GoHighLevel (GHL)",
     clientLabel: "StrideSol / PartnersCDL",
@@ -313,8 +230,7 @@ const projectsData: Project[] = [
     id: "thomas-pools",
     title: "Thomas Pools & Hardscape",
     filterGroup: "funnels",
-    platform: "hugo",
-    logoUrl: PLATFORM_LOGOS.jamstack,
+    brandSlug: "hugo",
     logoAlt: "Hugo Jamstack Logo",
     categoryLabel: "Hugo Jamstack SSG",
     clientLabel: "Client Project",
@@ -332,7 +248,7 @@ const filterTabs: {
   label: string
   shortLabel: string
   icon: React.ElementType
-  logoUrl?: string
+  brandSlug?: BrandSlug
 }[] = [
   { key: "all", label: "All Projects", shortLabel: "All", icon: LayoutGrid },
   {
@@ -340,26 +256,27 @@ const filterTabs: {
     label: "SaaS & Web Apps",
     shortLabel: "SaaS & Apps",
     icon: Code2,
-    logoUrl: PLATFORM_LOGOS.react,
+    brandSlug: "react",
   },
   {
     key: "cms",
     label: "CMS & Client Sites",
     shortLabel: "CMS Sites",
     icon: Globe,
-    logoUrl: PLATFORM_LOGOS.wordpress,
+    brandSlug: "wordpress",
   },
   {
     key: "funnels",
     label: "Funnels & Jamstack",
     shortLabel: "Funnels & SSG",
     icon: Zap,
-    logoUrl: PLATFORM_LOGOS.ghl,
+    brandSlug: "ghl",
   },
 ]
 
 export function Projects() {
   const prefersReducedMotion = useReducedMotion()
+  const sectionRef = React.useRef<HTMLElement>(null)
   const [activeFilter, setActiveFilter] = React.useState<FilterGroup>("all")
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
 
@@ -370,6 +287,28 @@ export function Projects() {
       ),
     [activeFilter]
   )
+
+  React.useEffect(() => {
+    if (prefersReducedMotion || !sectionRef.current) return
+    gsap.registerPlugin(ScrollTrigger)
+
+    const ctx = gsap.context(() => {
+      gsap.from(".projects-reveal", {
+        opacity: 0,
+        y: 16,
+        duration: 0.6,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
 
   React.useEffect(() => {
     if (!selectedProject) return
@@ -384,35 +323,38 @@ export function Projects() {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative py-14 sm:py-16 bg-background overflow-x-clip border-t border-border/35"
+      className="section-shell relative bg-background overflow-x-clip border-t border-border/35"
     >
       <div
         aria-hidden="true"
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[480px] h-[340px] bg-navy-radial pointer-events-none"
+        className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[480px] h-[340px] bg-navy-radial"
       />
 
-      <div className="container max-w-6xl mx-auto px-4 z-10 relative">
-        <SectionHeader
-          index="04 //"
-          headingId="projects-heading"
-          badge="Featured Portfolio"
-          title={
-            <>
-              Selected Production{" "}
-              <span className="text-navy-gradient">Projects &amp; Work</span>
-            </>
-          }
-          description="Client websites, CMS builds and maintenance, CRM-linked funnel landing pages, Jamstack sites, and full-stack web apps."
-        />
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
+        <div className="projects-reveal">
+          <SectionHeader
+            index="04 //"
+            headingId="projects-heading"
+            badge="Featured Portfolio"
+            title={
+              <>
+                Selected Production{" "}
+                <span className="text-navy-gradient">Projects &amp; Work</span>
+              </>
+            }
+            description="Client websites, CMS builds and maintenance, CRM-linked funnel landing pages, Jamstack sites, and full-stack web apps."
+          />
+        </div>
 
-        {/* Clean Segmented Filter Bar (2x2 on mobile, single row on sm+) */}
-        <div className="flex justify-center mb-8">
+        {/* Clean Segmented Filter Bar (2x2 on mobile/small tablet, single row on md+) */}
+        <div className="projects-reveal flex justify-center mb-6 sm:mb-7">
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto gap-1 rounded-2xl border border-border/70 bg-card/95 p-1 shadow-xs"
+            className="grid grid-cols-2 md:inline-flex w-full md:w-auto gap-1 rounded-2xl border border-border/70 bg-card/95 p-1 shadow-xs"
           >
             {filterTabs.map((tab) => {
               const Icon = tab.icon
@@ -429,7 +371,7 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer ${
                     isActive
                       ? "text-primary-foreground"
                       : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -447,13 +389,12 @@ export function Projects() {
                     />
                   )}
                   <TabLogo
-                    src={tab.logoUrl}
-                    alt={`${tab.label} icon`}
+                    brandSlug={tab.brandSlug}
                     fallback={Icon}
                     isActive={isActive}
                   />
-                  <span className="relative z-10 sm:hidden truncate">{tab.shortLabel}</span>
-                  <span className="relative z-10 hidden sm:inline whitespace-nowrap">
+                  <span className="relative z-10 md:hidden truncate">{tab.shortLabel}</span>
+                  <span className="relative z-10 hidden md:inline whitespace-nowrap">
                     {tab.label}
                   </span>
                   <span
@@ -471,9 +412,9 @@ export function Projects() {
           </div>
         </div>
 
-        {/* Balanced Bento Grid (Zero Empty Voids & Zero Orphans) */}
+        {/* Balanced Bento Grid with Compact Enterprise Padding */}
         <div
-          className={`grid grid-cols-1 gap-4 sm:gap-5 ${
+          className={`grid grid-cols-1 gap-3.5 sm:gap-4 ${
             useTwoColGrid ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
           }`}
         >
@@ -486,157 +427,172 @@ export function Projects() {
               return (
                 <motion.div
                   key={project.id}
+                  layout={!prefersReducedMotion}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
                   transition={{
-                    duration: 0.25,
-                    delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.22),
+                    duration: 0.28,
+                    delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`h-full ${spanWide ? "lg:col-span-2" : ""}`}
+                  className={`h-full ${spanWide ? "md:col-span-2 lg:col-span-2" : ""}`}
                 >
                   <SpotlightCard
                     featured={project.isFeatured}
-                    className="h-full p-5 flex flex-col justify-between hover:-translate-y-0.5"
+                    className="h-full p-3.5 sm:p-4 hover:-translate-y-0.5"
                   >
-                    <div className="space-y-3.5">
-                      {/* Card Top Meta Row */}
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="inline-flex items-center gap-2 min-w-0">
-                          <PlatformIconBadge
-                            platform={project.platform}
-                            logoUrl={project.logoUrl}
-                            logoAlt={project.logoAlt}
-                          />
-                          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                            <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-navy-accent border border-[#264882]/20 dark:border-[#6f90c2]/20 truncate">
-                              {project.categoryLabel}
-                            </span>
-                            <span className="text-[11px] font-mono text-muted-foreground truncate hidden sm:inline">
-                              • {project.clientLabel}
-                            </span>
-                          </div>
-                        </div>
-
-                        {project.isFeatured && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
-                            <Flame className="h-3 w-3 fill-amber-500" /> FEATURED
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Title & Description */}
-                      <div>
-                        <h3 className="text-lg sm:text-xl font-bold tracking-tight group-hover:text-navy-accent transition-colors">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground/95 mt-1.5 leading-relaxed">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      {/* Wide Card Highlights OR Structured Scope Strip */}
-                      {spanWide && project.highlights ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                          {project.highlights.map((hl) => (
-                            <div
-                              key={hl.label}
-                              className="rounded-xl border border-border/60 bg-muted/40 px-3 py-2"
-                            >
-                              <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                                {hl.label}
-                              </p>
-                              <p className="text-xs font-semibold text-foreground mt-0.5 truncate">
-                                {hl.value}
-                              </p>
+                    <div className="flex h-full flex-col justify-between gap-3">
+                      <div className="space-y-2.5">
+                        {/* Card Top Meta Row */}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="inline-flex items-center gap-2 min-w-0">
+                            <BrandTile
+                              slug={project.brandSlug}
+                              alt={project.logoAlt}
+                              size="sm"
+                            />
+                            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-navy-accent border border-[#264882]/20 dark:border-[#6f90c2]/20 truncate">
+                                {project.categoryLabel}
+                              </span>
+                              <span className="text-[11px] font-mono text-muted-foreground truncate hidden sm:inline">
+                                • {project.clientLabel}
+                              </span>
                             </div>
-                          ))}
-                        </div>
-                      ) : project.subLinks && project.subLinks.length > 0 ? (
-                        <div className="rounded-xl border border-border/55 bg-muted/30 p-3 space-y-2">
-                          <p className="text-[11px] font-mono font-semibold text-foreground/85 flex items-center gap-1.5">
-                            <LayoutGrid className="h-3 w-3 text-navy-accent shrink-0" />
-                            <span>Live Academy Pages ({project.subLinks.length}):</span>
-                          </p>
-                          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5">
-                            {project.subLinks.map((sub, i) => (
-                              <a
-                                key={i}
-                                href={sub.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[10px] font-mono px-2 py-1.5 rounded-lg bg-background/80 hover:bg-primary hover:text-white border border-border/55 transition-colors inline-flex items-center justify-between gap-1 min-w-0"
-                              >
-                                <span className="truncate">{sub.name}</span>
-                                <ExternalLink className="h-2.5 w-2.5 shrink-0" />
-                              </a>
-                            ))}
                           </div>
-                        </div>
-                      ) : (
-                        <div className="rounded-xl border border-border/55 bg-muted/35 px-3 py-2">
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                            Delivery Scope
-                          </p>
-                          <p className="text-xs font-medium text-foreground/90 mt-0.5 leading-snug">
-                            {project.scopeSummary}
-                          </p>
-                        </div>
-                      )}
 
-                      {/* Concise Tag Row */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {visibleTags.map((tag, i) => (
-                          <span
-                            key={i}
-                            className="text-[11px] font-mono bg-accent/55 text-muted-foreground px-2 py-0.5 rounded-md border border-border/45"
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                        {extraTagsCount > 0 && (
-                          <span className="text-[11px] font-mono text-navy-accent px-2 py-0.5 rounded-md bg-primary/8 border border-[#264882]/20">
-                            +{extraTagsCount}
-                          </span>
+                          {project.isFeatured && (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                              <Flame className="h-2.5 w-2.5 fill-amber-500" /> FEATURED
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Title & Description */}
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold tracking-tight group-hover:text-navy-accent transition-colors leading-snug">
+                            {project.title}
+                          </h3>
+                          <p className="text-xs sm:text-[13px] text-muted-foreground/95 mt-1 leading-relaxed">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        {/* Wide Card Highlights / SubLinks / Structured Scope Strip */}
+                        {spanWide && project.highlights ? (
+                          <div className="space-y-2 pt-0.5">
+                            <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2">
+                              {project.highlights.map((hl) => (
+                                <div
+                                  key={hl.label}
+                                  className="rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5"
+                                >
+                                  <p className="text-[9px] font-mono uppercase tracking-wider text-muted-foreground">
+                                    {hl.label}
+                                  </p>
+                                  <p className="text-xs font-semibold text-foreground mt-0.5 truncate">
+                                    {hl.value}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="rounded-lg border border-border/55 bg-muted/30 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-muted-foreground">
+                                Delivery Scope
+                              </span>
+                              <span className="text-[11px] font-medium text-foreground/90">
+                                {project.scopeSummary}
+                              </span>
+                            </div>
+                          </div>
+                        ) : project.subLinks && project.subLinks.length > 0 ? (
+                          <div className="rounded-lg border border-border/55 bg-muted/30 p-2.5 space-y-1.5">
+                            <p className="text-[11px] font-mono font-semibold text-foreground/85 flex items-center gap-1.5">
+                              <LayoutGrid className="h-3 w-3 text-navy-accent shrink-0" />
+                              <span>Live Academy Pages ({project.subLinks.length}):</span>
+                            </p>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5">
+                              {project.subLinks.map((sub, i) => (
+                                <a
+                                  key={i}
+                                  href={sub.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={`text-[10px] font-mono px-2 py-1.5 rounded-md bg-background/80 hover:bg-primary hover:text-white border border-border/55 transition-colors inline-flex items-center justify-between gap-1 min-w-0 ${
+                                    i === (project.subLinks?.length ?? 0) - 1 ? "col-span-2 sm:col-span-1" : ""
+                                  }`}
+                                >
+                                  <span className="truncate">{sub.name}</span>
+                                  <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="rounded-lg border border-border/55 bg-muted/35 px-2.5 py-1.5">
+                            <p className="text-[9px] font-mono uppercase tracking-wider text-muted-foreground">
+                              Delivery Scope
+                            </p>
+                            <p className="text-xs font-medium text-foreground/90 mt-0.5 leading-snug">
+                              {project.scopeSummary}
+                            </p>
+                          </div>
                         )}
+
+                        {/* Concise Tag Row */}
+                        <div className="flex flex-wrap gap-1.5">
+                          {visibleTags.map((tag, i) => (
+                            <span
+                              key={i}
+                              className="text-[10px] sm:text-[11px] font-mono bg-accent/55 text-muted-foreground px-2 py-0.5 rounded-md border border-border/45"
+                            >
+                              #{tag}
+                            </span>
+                          ))}
+                          {extraTagsCount > 0 && (
+                            <span className="text-[10px] sm:text-[11px] font-mono text-navy-accent px-2 py-0.5 rounded-md bg-primary/8 border border-[#264882]/20">
+                              +{extraTagsCount}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Uniform Footer Bar */}
-                    <div className="pt-3.5 mt-4 border-t border-border/50 flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                        <span>{project.metrics}</span>
-                      </span>
+                      {/* Compact Uniform Footer Bar */}
+                      <div className="pt-2.5 border-t border-border/50 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                          <span>{project.metrics}</span>
+                        </span>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          aria-label={`Inspect ${project.title} details`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-background text-muted-foreground hover:border-[#264882]/50 hover:text-navy-accent transition-colors cursor-pointer"
-                        >
-                          <Maximize2 className="h-3.5 w-3.5" />
-                        </button>
-
-                        {project.linkComingSoon ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-muted/70 px-3 py-1 rounded-full border border-border whitespace-nowrap">
-                            <Lock className="h-3 w-3" /> Coming Soon
-                          </span>
-                        ) : project.liveUrl ? (
-                          <Button
-                            asChild
-                            size="sm"
-                            variant="outline"
-                            className="rounded-full text-xs font-mono gap-1.5 h-8 px-3 border-border/70 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all whitespace-nowrap"
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            aria-label={`Inspect ${project.title} details`}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/70 bg-background text-muted-foreground hover:border-[#264882]/50 hover:text-navy-accent transition-colors cursor-pointer"
                           >
-                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                              <span>Visit Live</span>
-                              <ExternalLink className="h-3 w-3" />
-                            </a>
-                          </Button>
-                        ) : null}
+                            <Maximize2 className="h-3 w-3" />
+                          </button>
+
+                          {project.linkComingSoon ? (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-muted/70 px-2.5 py-1 rounded-full border border-border whitespace-nowrap">
+                              <Lock className="h-3 w-3" /> Coming Soon
+                            </span>
+                          ) : project.liveUrl ? (
+                            <Button
+                              asChild
+                              size="sm"
+                              variant="outline"
+                              className="rounded-full text-[11px] font-mono gap-1.5 h-7 px-2.5 border-border/70 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all whitespace-nowrap"
+                            >
+                              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                                <span>Visit Live</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </Button>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
                   </SpotlightCard>
@@ -656,7 +612,7 @@ export function Projects() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/75 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-background/75 backdrop-blur-md"
           >
             <motion.div
               role="dialog"
@@ -669,12 +625,12 @@ export function Projects() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-xl rounded-2xl border border-border/75 bg-card/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-border/60 px-5 py-3.5 bg-muted/35">
+              <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3 sm:px-5 bg-muted/35">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <PlatformIconBadge
-                    platform={selectedProject.platform}
-                    logoUrl={selectedProject.logoUrl}
-                    logoAlt={selectedProject.logoAlt}
+                  <BrandTile
+                    slug={selectedProject.brandSlug}
+                    alt={selectedProject.logoAlt}
+                    size="sm"
                   />
                   <span className="text-xs font-mono font-semibold text-navy-accent truncate">
                     {selectedProject.categoryLabel} • {selectedProject.clientLabel}
@@ -690,10 +646,10 @@ export function Projects() {
                 </button>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-                <div className="space-y-2">
+              <div className="p-4 sm:p-5 space-y-3.5 max-h-[75dvh] overflow-y-auto">
+                <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 id="project-modal-title" className="text-xl sm:text-2xl font-bold tracking-tight">
+                    <h3 id="project-modal-title" className="text-lg sm:text-xl font-bold tracking-tight">
                       {selectedProject.title}
                     </h3>
                     {selectedProject.isFeatured && (
@@ -707,7 +663,7 @@ export function Projects() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border/60 bg-muted/35 p-3.5 space-y-1">
+                <div className="rounded-xl border border-border/60 bg-muted/35 p-3 space-y-1">
                   <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                     Delivery Scope
                   </p>
@@ -722,7 +678,7 @@ export function Projects() {
                 </div>
 
                 {selectedProject.subLinks && selectedProject.subLinks.length > 0 && (
-                  <div className="space-y-2 rounded-xl border border-border/55 bg-muted/25 p-3.5">
+                  <div className="space-y-2 rounded-xl border border-border/55 bg-muted/25 p-3">
                     <p className="text-xs font-mono font-semibold text-foreground flex items-center gap-1.5">
                       <LayoutGrid className="h-3.5 w-3.5 text-navy-accent" /> Live Academy Pages (
                       {selectedProject.subLinks.length})
@@ -744,7 +700,7 @@ export function Projects() {
                   </div>
                 )}
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <p className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
                     Stack &amp; Scope
                   </p>
@@ -752,7 +708,7 @@ export function Projects() {
                     {selectedProject.tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="text-xs font-mono bg-accent/60 text-foreground/85 px-2.5 py-1 rounded-md border border-border/45"
+                        className="text-xs font-mono bg-accent/60 text-foreground/85 px-2.5 py-0.5 rounded-md border border-border/45"
                       >
                         #{tag}
                       </span>
@@ -761,7 +717,7 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-border/60 px-5 py-3.5 bg-muted/25">
+              <div className="flex items-center justify-between gap-3 border-t border-border/60 px-4 py-3 sm:px-5 bg-muted/25">
                 <span className="text-[11px] font-mono text-muted-foreground">ESC to close</span>
                 {selectedProject.linkComingSoon ? (
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground bg-muted/60 px-3.5 py-1.5 rounded-full border border-border">

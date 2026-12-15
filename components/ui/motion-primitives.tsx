@@ -20,7 +20,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * High-FPS architectural card with lightweight pointer-tracking navy sheen (no heavy backdrop-blur during scroll).
+ * High-FPS architectural card with lightweight pointer-tracking navy sheen.
+ * Pointer tracking automatically disables on coarse (touch) devices and reduced-motion.
  */
 export function SpotlightCard({
   children,
@@ -37,7 +38,7 @@ export function SpotlightCard({
   const [hovered, setHovered] = React.useState(false)
 
   const handlePointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !window.matchMedia("(pointer: coarse)").matches) {
       const rect = e.currentTarget.getBoundingClientRect()
       mouseX.set(e.clientX - rect.left)
       mouseY.set(e.clientY - rect.top)
@@ -46,7 +47,9 @@ export function SpotlightCard({
   }
 
   const handlePointerEnter = () => {
-    if (!prefersReducedMotion) setHovered(true)
+    if (!prefersReducedMotion && !window.matchMedia("(pointer: coarse)").matches) {
+      setHovered(true)
+    }
   }
 
   const handlePointerLeave = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -54,7 +57,7 @@ export function SpotlightCard({
     onMouseLeave?.(e)
   }
 
-  const spotlightBg = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`
+  const spotlightBg = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`
 
   return (
     <div
@@ -62,7 +65,7 @@ export function SpotlightCard({
       onMouseEnter={handlePointerEnter}
       onMouseLeave={handlePointerLeave}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border bg-card/95 transition-[border-color,box-shadow,transform] duration-200",
+        "group relative overflow-hidden rounded-2xl border bg-card/95 transition-[border-color,box-shadow,transform] duration-250 ease-out",
         featured
           ? "border-[#264882]/40 dark:border-[#5b7db1]/40 ring-1 ring-[#264882]/15 dark:ring-[#5b7db1]/20 shadow-[0_6px_24px_rgba(var(--primary-rgb),0.09)]"
           : "border-border/75 hover:border-[#264882]/40 dark:hover:border-[#6f90c2]/40 shadow-xs hover:shadow-md",
@@ -70,11 +73,11 @@ export function SpotlightCard({
       )}
       {...props}
     >
-      {/* Pointer-tracking surface glow */}
+      {/* Pointer-tracking surface glow (fine pointers only) */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 hidden transition-opacity duration-200 md:block"
           style={{
             background: spotlightBg,
             opacity: hovered ? 1 : 0,
@@ -85,7 +88,7 @@ export function SpotlightCard({
       {/* Subtle top-edge highlight hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5b7db1]/45 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5b7db1]/50 to-transparent opacity-0 transition-opacity duration-250 group-hover:opacity-100"
       />
 
       <div className="relative z-10 h-full">{children}</div>
@@ -100,6 +103,7 @@ interface SectionHeaderProps {
   title: React.ReactNode
   description: string
   headingId?: string
+  className?: string
 }
 
 /**
@@ -112,23 +116,27 @@ export function SectionHeader({
   title,
   description,
   headingId,
+  className,
 }: SectionHeaderProps) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center text-center space-y-2.5 mb-8 sm:mb-10"
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className={cn(
+        "flex flex-col items-center text-center space-y-2.5 mb-7 sm:mb-9",
+        className
+      )}
     >
       <Badge
         variant="outline"
         className="px-3.5 py-1 rounded-full border-[#264882]/30 dark:border-[#6f90c2]/30 bg-primary/8 text-navy-accent gap-2"
       >
         {index && (
-          <span className="font-mono text-[10px] opacity-70">{index}</span>
+          <span className="font-mono text-[10px] opacity-75">{index}</span>
         )}
         {badgeIcon}
         <span className="font-mono text-[11px] uppercase tracking-wider font-semibold">
@@ -138,12 +146,12 @@ export function SectionHeader({
 
       <h2
         id={headingId}
-        className="text-2xl sm:text-4xl font-black tracking-tight leading-[1.12]"
+        className="text-2xl sm:text-4xl font-black tracking-tight leading-[1.12] text-balance"
       >
         {title}
       </h2>
 
-      <p className="text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed">
+      <p className="text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed text-pretty">
         {description}
       </p>
     </motion.div>

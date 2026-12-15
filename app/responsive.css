@@ -1,0 +1,108 @@
+/*
+ * Dedicated Mobile & Tablet Responsive Optimization Layer
+ * Handles fluid viewport rhythm, iOS/Android safe areas, touch ergonomics,
+ * scroll-rail fade masks, and breakpoint-tuned surface density.
+ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form field focus while keeping 14px on sm+ */
+  @media (max-width: 639px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Safe-area aware mobile bottom dock & footer clearance */
+  .mobile-dock-safe {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .footer-dock-clearance {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .footer-dock-clearance {
+      padding-bottom: 2.25rem;
+    }
+  }
+
+  /* Soft horizontal scroll edge mask for mobile/tablet pill rails */
+  .scroll-mask-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+  }
+
+  /* Consistent section vertical cadence across phone, tablet, and desktop */
+  .section-shell {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-shell {
+      padding-top: 3.75rem;
+      padding-bottom: 3.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-shell {
+      padding-top: 4.75rem;
+      padding-bottom: 4.75rem;
+    }
+  }
+
+  /* Compact fluid architectural display sizing on small viewports */
+  .hero-display-title {
+    font-size: clamp(1.95rem, 8.2vw, 4.15rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .footer-display-title {
+    font-size: clamp(2.35rem, 9.2vw, 6.5rem);
+    line-height: 0.93;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Tablet-specific refinements (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .bg-architectural-grid {
+    background-size: 32px 32px;
+  }
+}
+
+/* Compact phone refinements (<= 420px) */
+@media (max-width: 420px) {
+  .bg-architectural-grid {
+    background-size: 28px 28px;
+  }
+}

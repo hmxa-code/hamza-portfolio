@@ -22,11 +22,11 @@ import {
   Check,
   Sun,
   Moon,
-  ExternalLink,
   X,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
+import { BrandGlyph } from "@/components/ui/brand-icon"
 import { ThemeToggle } from "@/components/ui/theme/ThemeToggle"
 
 const navItems = [
@@ -136,7 +136,10 @@ export function Header() {
         group: "Navigate",
         label: `Jump to ${item.name}`,
         hint: item.number,
-        icon: item.icon,
+        renderIcon: () => {
+          const Icon = item.icon
+          return <Icon className="h-3.5 w-3.5" />
+        },
         onSelect: () => {
           setCmdOpen(false)
           document.getElementById(item.href.slice(1))?.scrollIntoView({ behavior: "smooth" })
@@ -147,7 +150,12 @@ export function Header() {
         group: "Quick Actions",
         label: "Copy Email (forwork.hs2@gmail.com)",
         hint: copiedId === "copy-email" ? "Copied!" : "Copy",
-        icon: copiedId === "copy-email" ? Check : Copy,
+        renderIcon: () =>
+          copiedId === "copy-email" ? (
+            <Check className="h-3.5 w-3.5 text-emerald-500" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          ),
         onSelect: () => copyText("copy-email", "forwork.hs2@gmail.com"),
       },
       {
@@ -155,7 +163,12 @@ export function Header() {
         group: "Quick Actions",
         label: "Copy Phone (+92 348 5391514)",
         hint: copiedId === "copy-phone" ? "Copied!" : "Copy",
-        icon: copiedId === "copy-phone" ? Check : Copy,
+        renderIcon: () =>
+          copiedId === "copy-phone" ? (
+            <Check className="h-3.5 w-3.5 text-emerald-500" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          ),
         onSelect: () => copyText("copy-phone", "+92 348 5391514"),
       },
       {
@@ -163,7 +176,8 @@ export function Header() {
         group: "Preferences",
         label: `Switch to ${resolvedTheme === "dark" ? "Light" : "Dark"} Mode`,
         hint: "Theme",
-        icon: resolvedTheme === "dark" ? Sun : Moon,
+        renderIcon: () =>
+          resolvedTheme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />,
         onSelect: () => {
           setTheme(resolvedTheme === "dark" ? "light" : "dark")
           setCmdOpen(false)
@@ -174,7 +188,7 @@ export function Header() {
         group: "External",
         label: "Open GitHub (@WorkForUse)",
         hint: "External",
-        icon: ExternalLink,
+        renderIcon: () => <BrandGlyph slug="github" className="h-3.5 w-3.5" />,
         onSelect: () => {
           window.open("https://github.com/WorkForUse", "_blank", "noopener,noreferrer")
           setCmdOpen(false)
@@ -185,7 +199,7 @@ export function Header() {
         group: "External",
         label: "Open LinkedIn Profile",
         hint: "External",
-        icon: ExternalLink,
+        renderIcon: () => <BrandGlyph slug="linkedin" className="h-3.5 w-3.5" />,
         onSelect: () => {
           window.open("https://linkedin.com/in/mhmzashahid1921", "_blank", "noopener,noreferrer")
           setCmdOpen(false)
@@ -202,7 +216,12 @@ export function Header() {
   return (
     <>
       {/* Top Floating Glass Navigation Header */}
-      <div className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none"
+      >
         <header
           className={`relative max-w-6xl mx-auto pointer-events-auto overflow-hidden rounded-full border backdrop-blur-2xl transition-all duration-300 ${
             scrolled
@@ -214,12 +233,12 @@ export function Header() {
             {/* Brand Logo */}
             <Link href="/" className="flex items-center gap-2 group relative py-1 shrink-0">
               <div className="flex flex-col">
-                <span className="font-black text-lg tracking-tight leading-none group-hover:opacity-90 transition-opacity">
+                <span className="font-black text-base sm:text-lg tracking-tight leading-none group-hover:opacity-90 transition-opacity">
                   <span className="text-foreground">Dev</span>
                   <span className="text-navy-gradient">.dimension</span>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground mt-0.5 tracking-wider">
+                <span className="inline-flex md:hidden lg:inline-flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground mt-0.5 tracking-wider">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
@@ -229,7 +248,7 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Desktop Navigation Links with Sliding Layout Pill */}
+            {/* Desktop & Tablet Navigation Links with Sliding Layout Pill */}
             <nav
               aria-label="Primary navigation"
               className="hidden md:flex items-center gap-0.5 rounded-full border border-border/50 bg-accent/35 p-1 backdrop-blur-md"
@@ -240,7 +259,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`relative text-xs font-mono font-medium px-3 py-1.5 rounded-full transition-colors duration-200 ${
+                    className={`relative text-xs font-mono font-medium md:px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-200 ${
                       isActive
                         ? "text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -263,8 +282,17 @@ export function Header() {
               })}
             </nav>
 
-            {/* Desktop Actions */}
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Actions */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                aria-label="Open quick command palette"
+                className="inline-flex sm:hidden items-center justify-center h-9 w-9 rounded-full border border-border/40 bg-accent/30 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
+                <Command className="h-4 w-4 text-navy-accent" />
+              </button>
+
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
@@ -279,7 +307,7 @@ export function Header() {
 
               <Link
                 href="#contact"
-                className="hidden sm:inline-flex items-center justify-center rounded-full px-4 h-8 text-xs font-semibold gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center justify-center rounded-full px-3.5 lg:px-4 h-8 text-xs font-semibold gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Let&apos;s Connect</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -294,13 +322,18 @@ export function Header() {
             className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#162d59] via-[#345c9b] to-[#6f90c2] dark:from-[#3d6199] dark:via-[#6f90c2] dark:to-[#9cb7de] opacity-85"
           />
         </header>
-      </div>
+      </motion.div>
 
       {/* Mobile Bottom Navigation Dock */}
-      <div className="fixed bottom-3 inset-x-3 z-50 md:hidden pointer-events-none">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        className="mobile-dock-safe fixed inset-x-3 z-50 md:hidden pointer-events-none"
+      >
         <nav
           aria-label="Mobile navigation"
-          className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-border/65 bg-background/90 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] px-1.5 py-1.5 flex items-center justify-between gap-1"
+          className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-border/70 bg-background/92 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] px-1.5 py-1.5 flex items-center justify-between gap-1"
         >
           {navItems.map((item) => {
             const Icon = item.icon
@@ -309,7 +342,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative flex flex-col items-center justify-center flex-1 h-11 rounded-xl transition-colors duration-200 min-w-0 ${
+                className={`relative flex flex-col items-center justify-center flex-1 h-12 rounded-xl transition-colors duration-200 min-w-0 ${
                   isActive
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -328,14 +361,14 @@ export function Header() {
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4" />
-                <span className="relative z-10 text-[9px] font-mono mt-0.5 font-medium tracking-tight">
+                <span className="relative z-10 text-[9px] font-mono mt-0.5 font-medium tracking-tight truncate max-w-full px-1">
                   {item.name}
                 </span>
               </Link>
             )
           })}
         </nav>
-      </div>
+      </motion.div>
 
       {/* Quick Command Palette Modal (Cmd/Ctrl + K) */}
       <AnimatePresence>
@@ -384,27 +417,24 @@ export function Header() {
                     No matching commands.
                   </p>
                 ) : (
-                  filteredActions.map((action) => {
-                    const Icon = action.icon
-                    return (
-                      <button
-                        key={action.id}
-                        type="button"
-                        onClick={action.onSelect}
-                        className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-primary/10 hover:text-navy-accent transition-colors group cursor-pointer"
-                      >
-                        <span className="flex items-center gap-3 min-w-0">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/70 text-muted-foreground group-hover:border-[#264882]/40 group-hover:text-navy-accent transition-colors">
-                            <Icon className="h-3.5 w-3.5" />
-                          </span>
-                          <span className="truncate font-medium">{action.label}</span>
+                  filteredActions.map((action) => (
+                    <button
+                      key={action.id}
+                      type="button"
+                      onClick={action.onSelect}
+                      className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-primary/10 hover:text-navy-accent transition-colors group cursor-pointer"
+                    >
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/70 text-muted-foreground group-hover:border-[#264882]/40 group-hover:text-navy-accent transition-colors">
+                          {action.renderIcon()}
                         </span>
-                        <span className="text-[10px] font-mono text-muted-foreground shrink-0 px-2 py-0.5 rounded bg-muted/70">
-                          {action.hint}
-                        </span>
-                      </button>
-                    )
-                  })
+                        <span className="truncate font-medium">{action.label}</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground shrink-0 px-2 py-0.5 rounded bg-muted/70">
+                        {action.hint}
+                      </span>
+                    </button>
+                  ))
                 )}
               </div>
 

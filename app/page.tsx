@@ -1,4 +1,5 @@
 import { Header } from "@/components/ui/header/Header"
+import { PagePreloader } from "@/components/ui/PagePreloader"
 import { Hero } from "@/components/sections/Hero"
 import { About } from "@/components/sections/About"
 import { Skills } from "@/components/sections/Skills"
@@ -10,6 +11,7 @@ import { Experience } from "@/components/sections/Experience"
 export default function Page() {
   return (
     <div className="min-h-screen bg-background">
+      <PagePreloader />
       <Header />
       
       <main>
