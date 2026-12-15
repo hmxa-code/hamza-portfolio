@@ -452,10 +452,10 @@ export function Projects() {
                 >
                   <SpotlightCard
                     featured={project.isFeatured}
-                    className="h-full p-3.5 sm:p-4 hover:-translate-y-0.5"
+                    className="h-full p-4 sm:p-5 hover:-translate-y-0.5"
                   >
-                    <div className="flex h-full flex-col justify-between gap-3">
-                      <div className="space-y-2.5">
+                    <div className="flex h-full flex-col justify-between gap-3.5">
+                      <div className="space-y-3">
                         {/* Card Top Meta Row */}
                         <div className="flex items-center justify-between gap-2">
                           <div className="inline-flex items-center gap-2 min-w-0">
@@ -571,7 +571,7 @@ export function Projects() {
                       </div>
 
                       {/* Compact Uniform Footer Bar */}
-                      <div className="pt-2.5 border-t border-border/50 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-border/50 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                           <span>{project.metrics}</span>

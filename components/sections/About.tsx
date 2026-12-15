@@ -108,7 +108,7 @@ export function About() {
         <div className="about-bento-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* Bento Card 1: Main Bio + Delivery Pipeline */}
           <div className="about-bento-card md:col-span-1 lg:col-span-2">
-            <SpotlightCard className="h-full p-4 sm:p-5.5">
+            <SpotlightCard className="h-full p-4 sm:p-5">
               <div className="flex h-full flex-col justify-between gap-4">
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
@@ -133,17 +133,17 @@ export function About() {
                     <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-2">
                       End-to-End Delivery Flow
                     </p>
-                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-stretch gap-1 sm:flex-nowrap">
                       {pipelineSteps.map((step, idx) => (
                         <React.Fragment key={step.label}>
                           <div
-                            className={`flex items-center gap-2 rounded-lg border border-border/65 bg-muted/45 px-2.5 py-1.5 transition-colors group-hover:border-[#264882]/35 dark:group-hover:border-[#6f90c2]/35 min-w-0 ${
-                              idx === pipelineSteps.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                            className={`flex min-w-0 flex-1 basis-[calc(50%-0.25rem)] items-center gap-1.5 rounded-lg border border-border/65 bg-muted/45 px-1.5 py-1.5 transition-colors group-hover:border-[#264882]/35 dark:group-hover:border-[#6f90c2]/35 sm:basis-0 ${
+                              idx === pipelineSteps.length - 1 ? "basis-full sm:basis-0" : ""
                             }`}
                           >
-                            <BrandGlyph slug={step.slug} className="h-3.5 w-3.5 text-navy-accent shrink-0" />
+                            <BrandGlyph slug={step.slug} className="h-3 w-3 text-navy-accent shrink-0" />
                             <div className="min-w-0">
-                              <p className="text-[11px] font-semibold text-foreground leading-none truncate">
+                              <p className="text-[10px] font-semibold text-foreground leading-none truncate sm:text-[11px]">
                                 {step.label}
                               </p>
                               <p className="text-[9px] font-mono text-muted-foreground mt-1 leading-none truncate">
@@ -152,7 +152,7 @@ export function About() {
                             </div>
                           </div>
                           {idx < pipelineSteps.length - 1 && (
-                            <ArrowRight className="h-3 w-3 text-navy-accent/70 shrink-0 hidden sm:block" />
+                            <ArrowRight className="hidden h-2.5 w-2.5 shrink-0 self-center text-navy-accent/70 sm:block" />
                           )}
                         </React.Fragment>
                       ))}
@@ -172,9 +172,9 @@ export function About() {
 
           {/* Bento Card 2: Track Record */}
           <div className="about-bento-card md:col-span-1 lg:col-span-2">
-            <SpotlightCard className="h-full p-4 sm:p-5.5">
-              <div className="flex h-full flex-col justify-between">
-                <div className="flex items-center gap-3 mb-4">
+            <SpotlightCard className="h-full p-4 sm:p-5">
+              <div className="flex h-full flex-col gap-4">
+                <div className="flex items-center gap-3">
                   <div className="p-2 w-fit rounded-xl bg-primary/10 text-navy-accent border border-[#264882]/25 dark:border-[#6f90c2]/25">
                     <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
@@ -188,17 +188,17 @@ export function About() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="grid flex-1 grid-cols-2 gap-2.5 sm:gap-3">
                   {stats.map((stat, index) => (
                     <div
                       key={index}
-                      className="p-3 rounded-xl border border-border/60 bg-muted/40 hover:border-[#264882]/40 dark:hover:border-[#6f90c2]/40 transition-colors flex flex-col justify-between space-y-2"
+                      className="p-3 rounded-xl border border-border/60 bg-muted/40 hover:border-[#264882]/40 dark:hover:border-[#6f90c2]/40 transition-colors flex h-full flex-col justify-center gap-1.5"
                     >
                       <AnimatedCounter
                         value={stat.value}
                         className="text-lg sm:text-2xl font-black text-navy-accent font-mono leading-tight"
                       />
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <p className="text-xs font-semibold text-foreground leading-snug">{stat.label}</p>
                         <p className="text-[10px] sm:text-[11px] font-mono text-muted-foreground truncate">
                           {stat.note}
@@ -223,7 +223,7 @@ export function About() {
 
           {/* Bento Card 3: Core Competencies */}
           <div className="about-bento-card md:col-span-1 lg:col-span-2">
-            <SpotlightCard className="h-full p-4 sm:p-5.5">
+            <SpotlightCard className="h-full p-4 sm:p-5">
               <div className="flex h-full flex-col justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
@@ -248,7 +248,7 @@ export function About() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: "some" }}
                         transition={{ duration: 0.28, delay: 0.08 + index * 0.05 }}
-                        className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-muted/30 p-3 text-xs sm:text-[13px] text-muted-foreground hover:border-[#264882]/35 dark:hover:border-[#6f90c2]/35 hover:text-foreground transition-colors"
+                        className="flex h-full items-start gap-2.5 rounded-xl border border-border/50 bg-muted/30 p-3.5 text-xs sm:text-[13px] text-muted-foreground hover:border-[#264882]/35 dark:hover:border-[#6f90c2]/35 hover:text-foreground transition-colors"
                       >
                         <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                         <span className="leading-snug">{item}</span>
@@ -269,7 +269,7 @@ export function About() {
 
           {/* Bento Card 4: Academic Foundation */}
           <div className="about-bento-card md:col-span-1 lg:col-span-2">
-            <SpotlightCard className="h-full p-4 sm:p-5.5">
+            <SpotlightCard className="h-full p-4 sm:p-5">
               <div className="flex h-full flex-col justify-between gap-4">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">

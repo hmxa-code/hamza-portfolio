@@ -4,10 +4,9 @@ import * as React from "react"
 import Link from "next/link"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { motion, useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import { ArrowUp, Mail } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { BrandGlyph } from "@/components/ui/brand-icon"
 import { type BrandSlug } from "@/lib/brand-logos"
 
@@ -93,7 +92,8 @@ export function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="footer-dock-clearance relative overflow-x-clip border-t border-border/55 bg-background pt-7 sm:pt-10"
+      // className="footer-dock-clearance relative overflow-x-clip border-t border-border/55 bg-background pt-7 sm:pt-10"
+      className="relative overflow-x-clip border-t border-border/55 bg-background pt-7 sm:pt-10"
     >
       <div
         aria-hidden="true"
@@ -105,8 +105,20 @@ export function Footer() {
       />
 
       <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Top Site Index Row (Zero duplication with Contact form/cards) */}
-        <div className="footer-reveal grid grid-cols-1 gap-8 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        {/* Monumental Display Sign-Off (Top of Footer) */}
+        <div className="border-b border-border/50 pb-7 sm:pb-9">
+          <h2 className="footer-display-title font-black select-none">
+            <span className="block overflow-hidden pb-[0.05em]">
+              <span className="footer-line-inner block text-foreground">Let&apos;s build</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.05em]">
+              <span className="footer-line-inner block text-navy-gradient">what&apos;s next.</span>
+            </span>
+          </h2>
+        </div>
+
+        {/* Site Index Row */}
+        <div className="footer-reveal grid grid-cols-1 gap-8 py-7 sm:grid-cols-2 sm:py-9 lg:grid-cols-12 lg:gap-8">
           {/* Brand Summary + Live Clock */}
           <div className="space-y-3.5 sm:col-span-2 lg:col-span-5">
             <Link
@@ -190,50 +202,21 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Display Sign-Off (Intentional Oversized Typography) */}
-        <div className="border-t border-border/50 py-6 sm:py-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2 className="footer-display-title font-black select-none">
-            <span className="block overflow-hidden pb-[0.05em]">
-              <span className="footer-line-inner block text-foreground">Let&apos;s build</span>
-            </span>
-            <span className="block overflow-hidden pb-[0.05em]">
-              <span className="footer-line-inner block text-navy-gradient">what&apos;s next.</span>
-            </span>
-          </h2>
-
-          <motion.div
-            whileHover={reduceMotion ? undefined : { y: -2 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-            className="shrink-0"
-          >
-            <Button
-              type="button"
-              onClick={scrollToTop}
-              variant="outline"
-              size="sm"
-              className="h-9 cursor-pointer gap-2 rounded-full border-border/70 px-4 font-mono text-xs transition-all hover:border-[#264882]/50 hover:bg-primary/10"
-            >
-              <span>Back to top</span>
-              <ArrowUp className="h-3.5 w-3.5 text-navy-accent" aria-hidden="true" />
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* Slim Engineering Copyright Bar */}
-        <div className="footer-reveal flex flex-col items-center justify-between gap-2.5 border-t border-border/45 pt-5 font-mono text-[11px] text-muted-foreground sm:flex-row">
+        {/* Bottom Copyright Bar */}
+        <div className="footer-reveal flex flex-col items-center justify-between gap-2.5 border-t border-border/45 py-5 font-mono text-[11px] text-muted-foreground sm:flex-row">
           <span>© {year} Hamza Shahid. All rights reserved.</span>
-          <span className="inline-flex items-center gap-2 text-foreground/80">
-            <span>Made with</span>
-            <span className="inline-flex items-center gap-1 text-navy-accent">
-              <BrandGlyph slug="nextjs" className="h-3.5 w-3.5" />
-              Next.js
-            </span>
-            <span>&amp;</span>
-            <span className="inline-flex items-center gap-1 text-navy-accent">
-              <BrandGlyph slug="tailwind" className="h-3.5 w-3.5" />
-              Tailwind CSS
-            </span>
-          </span>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            title="Back to top"
+            className="group inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-card/80 text-navy-accent shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#264882]/50 hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <ArrowUp
+              className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </div>
     </footer>
