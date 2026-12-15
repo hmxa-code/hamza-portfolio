@@ -4,7 +4,6 @@ import * as React from "react"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import {
   ExternalLink,
-  Sparkles,
   CheckCircle2,
   Lock,
   Flame,
@@ -399,7 +398,6 @@ export function Projects() {
           index="04 //"
           headingId="projects-heading"
           badge="Featured Portfolio"
-          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
               Selected Production{" "}

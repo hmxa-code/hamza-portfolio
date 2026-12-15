@@ -7,7 +7,6 @@ import {
   Phone,
   MapPin,
   Send,
-  Sparkles,
   MessageSquare,
   CheckCircle2,
   Clock,
@@ -141,7 +140,6 @@ export function Contact() {
           index="05 //"
           headingId="contact-heading"
           badge="Initiate Connection"
-          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
               Let&apos;s Build Something{" "}

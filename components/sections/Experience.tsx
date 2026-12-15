@@ -12,7 +12,6 @@ import {
   Briefcase,
   Calendar,
   MapPin,
-  Sparkles,
   Building2,
   CheckCircle2,
   FolderGit2,
@@ -362,7 +361,6 @@ export function Experience() {
           index="03 //"
           headingId="experience-heading"
           badge="Experience & Execution"
-          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
               Project-Based &amp; <span className="text-navy-gradient">Job Experience</span>

@@ -4,7 +4,6 @@ import * as React from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import {
   Code2,
-  Sparkles,
   BarChart3,
   Layers,
   Cpu,
@@ -66,7 +65,6 @@ export function About() {
           index="01 //"
           headingId="about-heading"
           badge="Architecture & Identity"
-          badgeIcon={<Sparkles className="h-3.5 w-3.5" />}
           title={
             <>
               Engineering High-Impact{" "}
