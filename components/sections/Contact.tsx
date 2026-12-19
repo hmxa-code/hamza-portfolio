@@ -106,12 +106,12 @@ export function Contact() {
 
     try {
       const { error } = await supabase
-        .from("contact_messages")
+        .from("contact_inquiries")
         .insert([
           {
             name,
             email,
-            inquiry_type: inquiryType,
+            engagement_type: inquiryType,
             message,
           },
         ])
@@ -213,15 +213,15 @@ export function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 divide-y sm:divide-y-0 lg:divide-y divide-border/50 rounded-xl border border-border/60 bg-background/60 overflow-hidden">
                     <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:border-r lg:border-r-0 border-border/50 group/row">
                       <a
-                        href="mailto:forwork.hs2@gmail.com"
+                        href="mailto:hamza209482@gmail.com"
                         className="flex items-center gap-2.5 min-w-0 flex-1 text-xs font-mono text-foreground hover:text-navy-accent transition-colors"
                       >
                         <Mail className="h-3.5 w-3.5 text-navy-accent shrink-0" />
-                        <span className="truncate">forwork.hs2@gmail.com</span>
+                        <span className="truncate">hamza209482@gmail.com</span>
                       </a>
                       <button
                         type="button"
-                        onClick={(e) => handleCopy(e, "email", "forwork.hs2@gmail.com")}
+                        onClick={(e) => handleCopy(e, "email", "hamza209482@gmail.com")}
                         aria-label="Copy email address"
                         className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-navy-accent transition-colors shrink-0 cursor-pointer"
                       >
@@ -276,7 +276,7 @@ export function Contact() {
                       <ArrowUpRight className="h-3 w-3 opacity-70" />
                     </a>
                     <a
-                      href="https://linkedin.com/in/mhmzashahid1921"
+                      href="https://linkedin.com/in/muhammad-hamza-scnd-acc"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn Profile"

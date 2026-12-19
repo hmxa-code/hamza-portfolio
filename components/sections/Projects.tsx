@@ -227,7 +227,7 @@ const projectsData: Project[] = [
       "Conversion-focused landing pages, campaign funnels, and lead-intake flows integrated directly with CRM workflows across 5 commercial driving academies.",
     scopeSummary: "5 live academy funnels with CRM lead-capture automation",
     tags: ["GoHighLevel (GHL)", "Landing Pages", "CRM Funnels", "Lead Capture"],
-    liveUrl: "https://cdlprodriver.com/home",
+    liveUrl: "https://cdlprodriver.com/",
     isFeatured: true,
     metrics: "5 Live Pages",
     subLinks: [
@@ -235,7 +235,7 @@ const projectsData: Project[] = [
       { name: "Burien Driving", url: "https://buriendrivingacademy.partnerscdl.com/home-page-905782" },
       { name: "ProDriver CDL", url: "https://prodrivercdlschool.stridesol.com/home-page-999113" },
       { name: "Antelope Truck", url: "https://antelopetruckdrivingschool.stridesol.com/" },
-      { name: "CDL Pro Driver", url: "https://cdlprodriver.com/home" },
+      { name: "CDL Pro Driver", url: "https://cdlprodriver.com/" },
     ],
   },
   {

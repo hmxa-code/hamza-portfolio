@@ -124,9 +124,9 @@ const jobExperiences: ExperienceItem[] = [
     category: "job",
     role: "Full Stack Developer & Team Coordinator",
     company: "Wholcure",
-    location: "Remote / Onsite",
+    location: "Remote",
     period: "Apr 2026 – Mid Nov 2026",
-    type: "Internship to Role",
+    type: "Internship to Team management",
     description:
       "Began with an unpaid learning/internship phase before transitioning into an active role focused on CRM workflows, full-stack feature delivery, and team coordination until operations concluded in mid-November due to company-wide financial constraints.",
     highlights: [

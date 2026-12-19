@@ -27,7 +27,7 @@ const specialties = [
 
 const socials: { label: string; href: string; slug: BrandSlug }[] = [
   { label: "GitHub", href: "https://github.com/WorkForUse", slug: "github" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/mhmzashahid1921", slug: "linkedin" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/muhammad-hamza-scnd-acc", slug: "linkedin" },
 ]
 
 export function Footer() {
@@ -192,7 +192,7 @@ export function Footer() {
                 </a>
               ))}
               <a
-                href="mailto:forwork.hs2@gmail.com"
+                href="mailto:hamza209482@gmail.com"
                 aria-label="Send email"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/65 bg-card/70 text-muted-foreground transition-colors hover:border-[#264882]/50 hover:text-navy-accent"
               >

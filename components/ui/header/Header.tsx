@@ -148,7 +148,7 @@ export function Header() {
       {
         id: "copy-email",
         group: "Quick Actions",
-        label: "Copy Email (forwork.hs2@gmail.com)",
+        label: "Copy Email (hamza209482@gmail.com)",
         hint: copiedId === "copy-email" ? "Copied!" : "Copy",
         renderIcon: () =>
           copiedId === "copy-email" ? (
@@ -156,7 +156,7 @@ export function Header() {
           ) : (
             <Copy className="h-3.5 w-3.5" />
           ),
-        onSelect: () => copyText("copy-email", "forwork.hs2@gmail.com"),
+        onSelect: () => copyText("copy-email", "hamza209482@gmail.com"),
       },
       {
         id: "copy-phone",
