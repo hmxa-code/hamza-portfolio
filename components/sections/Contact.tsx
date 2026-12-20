@@ -16,6 +16,8 @@ import {
   AlertCircle,
   ArrowUpRight,
   ShieldCheck,
+  Globe2,
+  Building2,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -52,13 +54,16 @@ const EMAIL = "hamza209482@gmail.com"
 const PHONE = "+92 348 5391514"
 
 const fieldClass =
-  "w-full rounded-xl border border-border/80 bg-muted/30 px-3.5 py-2.5 text-sm font-medium text-foreground placeholder:text-muted-foreground/70 transition-all focus:border-[#162d59] focus:bg-background focus:outline-none focus:ring-2 focus:ring-[#162d59]/15 dark:focus:border-[#6f90c2] dark:focus:ring-[#6f90c2]/20"
+  "w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors hover:border-foreground/25 focus:border-[#162d59] focus:outline-none focus:ring-2 focus:ring-[#162d59]/15 dark:focus:border-[#6f90c2] dark:focus:ring-[#6f90c2]/20"
 
 const labelClass =
   "block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
 
 const iconTileClass =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 bg-primary/10 text-navy-accent dark:border-[#6f90c2]/25"
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#264882]/20 bg-primary/10 text-navy-accent dark:border-[#6f90c2]/25"
+
+const sectionLabelClass =
+  "font-mono text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase"
 
 export function Contact() {
   const prefersReducedMotion = useReducedMotion()
@@ -138,11 +143,17 @@ export function Contact() {
       setIsSubmitted(true)
     } catch (error) {
       console.error("Supabase Insert Error:", error)
-      setErrorMsg("Unable to transmit message right now. Please try email or WhatsApp directly.")
+      setErrorMsg("Unable to send your message right now. Please reach out by email or phone.")
     } finally {
       setIsSubmitting(false)
     }
   }
+
+  const copyButtonClass =
+    "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-accent hover:text-navy-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+
+  const socialLinkClass =
+    "inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-border bg-background px-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-[#264882]/50 hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 
   return (
     <section
@@ -171,18 +182,17 @@ export function Contact() {
                 Initiate a <span className="text-navy-gradient">Technical Conversation</span>
               </>
             }
-            description="Share your product scope, engineering role, or website build requirements — expect a direct response within 12 hours."
+            description="Share your product scope, engineering role, or website build requirements — expect a direct response within 12 hours. Available for both Remote & Onsite engagements."
           />
         </div>
 
-        {/* Single Unified Enterprise Split Desk */}
         <div className="contact-reveal">
-          <SpotlightCard className="overflow-hidden rounded-2xl border-border/75 bg-card/90 shadow-sm sm:rounded-3xl">
+          <SpotlightCard className="overflow-hidden rounded-lg border-border/75 bg-card shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left Column: Availability, Direct Channels & Engagement Process */}
-              <div className="order-2 flex flex-col gap-6 border-b border-border/55 bg-muted/20 p-4 sm:p-6 lg:order-1 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-7">
+              {/* Left column: availability, direct channels, process */}
+              <div className="order-2 flex flex-col gap-6 border-t border-border/60 bg-muted/20 p-5 sm:p-6 lg:order-1 lg:col-span-5 lg:border-t-0 lg:border-r lg:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-2 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -191,18 +201,27 @@ export function Contact() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] whitespace-nowrap text-muted-foreground">
                     <Clock className="h-3.5 w-3.5 text-navy-accent" />
-                    &lt; 12h SLA
+                    &lt; 12h response
                   </span>
                 </div>
 
-                {/* Direct Lines */}
-                <div className="space-y-3">
-                  <p className="font-mono text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase">
-                    Direct Lines
-                  </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-[10px] font-medium text-foreground">
+                    <Globe2 className="h-3.5 w-3.5 text-navy-accent" />
+                    Remote Worldwide
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-[10px] font-medium text-foreground">
+                    <Building2 className="h-3.5 w-3.5 text-navy-accent" />
+                    Onsite Ready
+                  </span>
+                </div>
 
-                  <div className="divide-y divide-border/50 overflow-hidden rounded-xl border border-border/60 bg-background/70">
-                    <div className="flex items-center gap-2 p-2.5 sm:p-3">
+                {/* Direct lines */}
+                <div className="space-y-3">
+                  <p className={sectionLabelClass}>Direct Lines</p>
+
+                  <div className="divide-y divide-border/60 overflow-hidden rounded-md border border-border bg-background">
+                    <div className="flex items-center gap-2 p-3">
                       <a
                         href={`mailto:${EMAIL}`}
                         className="group flex min-w-0 flex-1 items-center gap-3"
@@ -223,7 +242,7 @@ export function Contact() {
                         type="button"
                         onClick={(e) => handleCopy(e, "email", EMAIL)}
                         aria-label="Copy email address"
-                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border/70 hover:bg-accent hover:text-navy-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className={copyButtonClass}
                       >
                         {copiedField === "email" ? (
                           <Check className="h-4 w-4 text-emerald-500" />
@@ -233,7 +252,7 @@ export function Contact() {
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-2 p-2.5 sm:p-3">
+                    <div className="flex items-center gap-2 p-3">
                       <a
                         href="tel:+923485391514"
                         className="group flex min-w-0 flex-1 items-center gap-3"
@@ -254,7 +273,7 @@ export function Contact() {
                         type="button"
                         onClick={(e) => handleCopy(e, "phone", PHONE)}
                         aria-label="Copy phone number"
-                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border/70 hover:bg-accent hover:text-navy-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className={copyButtonClass}
                       >
                         {copiedField === "phone" ? (
                           <Check className="h-4 w-4 text-emerald-500" />
@@ -264,7 +283,7 @@ export function Contact() {
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-3 p-2.5 sm:p-3">
+                    <div className="flex items-center gap-3 p-3">
                       <span className={iconTileClass}>
                         <MapPin className="h-4 w-4" />
                       </span>
@@ -272,8 +291,8 @@ export function Contact() {
                         <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
                           Based In
                         </span>
-                        <span className="block truncate font-mono text-xs font-medium text-muted-foreground sm:text-[13px]">
-                          Karachi, PK • Remote Worldwide
+                        <span className="block truncate font-mono text-xs font-medium text-foreground sm:text-[13px]">
+                          Karachi, PK • Remote &amp; Onsite
                         </span>
                       </span>
                     </div>
@@ -285,7 +304,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub Profile"
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/65 bg-background/70 px-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-[#264882]/50 hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className={socialLinkClass}
                     >
                       <BrandGlyph slug="github" className="h-3.5 w-3.5" />
                       <span>GitHub</span>
@@ -296,7 +315,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn Profile"
-                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/65 bg-background/70 px-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-[#264882]/50 hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className={socialLinkClass}
                     >
                       <BrandGlyph slug="linkedin" className="h-3.5 w-3.5" />
                       <span>LinkedIn</span>
@@ -305,22 +324,20 @@ export function Contact() {
                   </div>
                 </div>
 
-                {/* 3-Step Engagement Flow */}
-                <div className="space-y-3 border-t border-border/55 pt-5">
-                  <p className="font-mono text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase">
-                    How We Work
-                  </p>
-                  <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+                {/* Engagement flow */}
+                <div className="space-y-3 border-t border-border/60 pt-6">
+                  <p className={sectionLabelClass}>How We Work</p>
+                  <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
                     {ENGAGEMENT_STEPS.map((item) => (
                       <li
                         key={item.step}
-                        className="flex items-start gap-3 rounded-xl border border-border/55 bg-background/60 p-3 transition-colors hover:border-[#264882]/35 dark:hover:border-[#6f90c2]/35"
+                        className="flex items-start gap-3 rounded-md border border-border/70 bg-background p-3 transition-colors hover:border-[#264882]/35 dark:hover:border-[#6f90c2]/35"
                       >
-                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 bg-primary/10 font-mono text-[10px] font-bold text-navy-accent dark:border-[#6f90c2]/25">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#264882]/20 bg-primary/10 font-mono text-[10px] font-bold text-navy-accent dark:border-[#6f90c2]/25">
                           {item.step}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-xs leading-snug font-semibold text-foreground sm:text-sm">
+                          <p className="text-sm leading-snug font-semibold text-foreground">
                             {item.title}
                           </p>
                           <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -333,22 +350,22 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Right Column: Clean Production Inquiry Form */}
-              <div className="order-1 flex flex-col justify-between p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:p-7">
+              {/* Right column: inquiry form */}
+              <div className="order-1 flex flex-col p-5 sm:p-6 lg:order-2 lg:col-span-7 lg:p-7">
                 <AnimatePresence mode="wait">
                   {isSubmitted ? (
                     <motion.div
                       key="success-state"
-                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      className="my-auto flex flex-col items-center space-y-4 py-10 text-center sm:py-14"
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      className="my-auto flex flex-col items-center space-y-4 py-12 text-center"
                     >
-                      <div className="rounded-full border border-emerald-500/20 bg-emerald-500/10 p-3 text-emerald-500">
-                        <CheckCircle2 className="h-10 w-10" />
+                      <div className="rounded-md border border-emerald-500/20 bg-emerald-500/10 p-3 text-emerald-500">
+                        <CheckCircle2 className="h-9 w-9" />
                       </div>
                       <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
-                        Inquiry Transmitted
+                        Inquiry Received
                       </h3>
                       <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
                         Thank you for reaching out. Your brief has been logged and I&apos;ll reply
@@ -358,7 +375,7 @@ export function Contact() {
                         onClick={() => setIsSubmitted(false)}
                         variant="outline"
                         size="sm"
-                        className="mt-2 rounded-full"
+                        className="mt-2 rounded-md"
                       >
                         Send Another Brief
                       </Button>
@@ -369,145 +386,143 @@ export function Contact() {
                       initial={prefersReducedMotion ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
                       onSubmit={handleSubmit}
-                      className="flex flex-1 flex-col justify-between gap-5"
+                      className="flex h-full flex-1 flex-col gap-5"
                     >
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between gap-3 border-b border-border/50 pb-4">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <span className={iconTileClass}>
-                              <Send className="h-4 w-4" />
-                            </span>
-                            <div className="min-w-0">
-                              <h3 className="text-base font-bold tracking-tight sm:text-lg">
-                                Project Brief
-                              </h3>
-                              <p className="text-xs text-muted-foreground">
-                                Fields marked with * are required
-                              </p>
-                            </div>
-                          </div>
-                          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-muted/50 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-                            <ShieldCheck className="h-3 w-3 text-navy-accent" />
-                            <span className="hidden sm:inline">Encrypted Form</span>
-                            <span className="sm:hidden">Secure</span>
+                      <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-4">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className={iconTileClass}>
+                            <Send className="h-4 w-4" />
                           </span>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div className="space-y-1.5">
-                            <label htmlFor="name" className={labelClass}>
-                              Your Name *
-                            </label>
-                            <input
-                              id="name"
-                              name="from_name"
-                              required
-                              type="text"
-                              autoComplete="name"
-                              className={fieldClass}
-                              placeholder="e.g. Alex Morgan"
-                            />
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <label htmlFor="email" className={labelClass}>
-                              Work Email *
-                            </label>
-                            <input
-                              id="email"
-                              name="from_email"
-                              required
-                              type="email"
-                              autoComplete="email"
-                              inputMode="email"
-                              className={fieldClass}
-                              placeholder="e.g. alex@company.com"
-                            />
+                          <div className="min-w-0">
+                            <h3 className="text-base font-bold tracking-tight sm:text-lg">
+                              Project Brief
+                            </h3>
+                            <p className="text-xs text-muted-foreground">
+                              Fields marked with * are required
+                            </p>
                           </div>
                         </div>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                          <ShieldCheck className="h-3 w-3 text-navy-accent" />
+                          Secure
+                        </span>
+                      </div>
 
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-1.5">
-                          <label htmlFor="subject" className={labelClass}>
-                            Engagement Type *
+                          <label htmlFor="name" className={labelClass}>
+                            Your Name *
                           </label>
-                          <div className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:flex-wrap">
-                            {QUICK_SUBJECTS.map((topic) => {
-                              const active = subjectValue === topic
-                              return (
-                                <button
-                                  key={topic}
-                                  type="button"
-                                  aria-pressed={active}
-                                  onClick={() => setSubjectValue(topic)}
-                                  className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
-                                    active
-                                      ? "border-transparent bg-primary font-semibold text-primary-foreground"
-                                      : "border-border/70 bg-muted/35 text-muted-foreground hover:border-[#264882]/45 hover:text-foreground"
-                                  }`}
-                                >
-                                  {active && <Check className="h-3 w-3 shrink-0" />}
-                                  <span className="truncate">{topic}</span>
-                                </button>
-                              )
-                            })}
-                          </div>
                           <input
-                            id="subject"
-                            name="subject"
+                            id="name"
+                            name="from_name"
                             required
                             type="text"
-                            value={subjectValue}
-                            onChange={(e) => setSubjectValue(e.target.value)}
+                            autoComplete="name"
                             className={fieldClass}
-                            placeholder="e.g. Full-Stack SaaS Architecture / CRM Platform"
+                            placeholder="e.g. Alex Morgan"
                           />
                         </div>
 
                         <div className="space-y-1.5">
-                          <label htmlFor="message" className={labelClass}>
-                            Scope &amp; Timeline *
+                          <label htmlFor="email" className={labelClass}>
+                            Work Email *
                           </label>
-                          <textarea
-                            id="message"
-                            name="message"
+                          <input
+                            id="email"
+                            name="from_email"
                             required
-                            rows={5}
-                            className={`${fieldClass} min-h-[120px] resize-y sm:min-h-[132px]`}
-                            placeholder="Outline your deliverables, timeline, or role details..."
+                            type="email"
+                            autoComplete="email"
+                            inputMode="email"
+                            className={fieldClass}
+                            placeholder="e.g. alex@company.com"
                           />
                         </div>
-
-                        <AnimatePresence>
-                          {errorMsg && (
-                            <motion.div
-                              initial={{ opacity: 0, y: -4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
-                              role="alert"
-                              className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs leading-relaxed text-destructive"
-                            >
-                              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                              <span>{errorMsg}</span>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
                       </div>
+
+                      <div className="space-y-2">
+                        <label htmlFor="subject" className={labelClass}>
+                          Engagement Type *
+                        </label>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                          {QUICK_SUBJECTS.map((topic) => {
+                            const active = subjectValue === topic
+                            return (
+                              <button
+                                key={topic}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => setSubjectValue(topic)}
+                                className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+                                  active
+                                    ? "border-transparent bg-primary font-semibold text-primary-foreground"
+                                    : "border-border bg-background text-muted-foreground hover:border-[#264882]/45 hover:text-foreground"
+                                }`}
+                              >
+                                {active && <Check className="h-3 w-3 shrink-0" />}
+                                <span className="truncate">{topic}</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                        <input
+                          id="subject"
+                          name="subject"
+                          required
+                          type="text"
+                          value={subjectValue}
+                          onChange={(e) => setSubjectValue(e.target.value)}
+                          className={fieldClass}
+                          placeholder="Pick one above or describe your own, e.g. CRM Platform"
+                        />
+                      </div>
+
+                      {/* Textarea grows to fill remaining height: no empty gap */}
+                      <div className="flex flex-1 flex-col space-y-1.5">
+                        <label htmlFor="message" className={labelClass}>
+                          Scope &amp; Timeline *
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          required
+                          rows={5}
+                          className={`${fieldClass} min-h-[140px] flex-1 resize-y`}
+                          placeholder="Outline your deliverables, timeline, or role details..."
+                        />
+                      </div>
+
+                      <AnimatePresence>
+                        {errorMsg && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            role="alert"
+                            className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs leading-relaxed text-destructive"
+                          >
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                            <span>{errorMsg}</span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
 
                       <div className="space-y-3">
                         <Button
                           type="submit"
                           disabled={isSubmitting}
                           variant="glow"
-                          className="h-12 w-full cursor-pointer gap-2 rounded-xl font-semibold transition-all hover:scale-[1.01] active:scale-[0.99]"
+                          className="h-11 w-full cursor-pointer gap-2 rounded-md font-semibold"
                         >
                           {isSubmitting ? (
                             <span className="flex items-center gap-2 font-mono text-xs">
                               <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-                              TRANSMITTING...
+                              SENDING...
                             </span>
                           ) : (
                             <>
-                              <span>Transmit Inquiry</span>
+                              <span>Send Inquiry</span>
                               <Send className="h-4 w-4" />
                             </>
                           )}
@@ -520,7 +535,7 @@ export function Contact() {
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <ShieldCheck className="h-3.5 w-3.5 text-navy-accent" />
-                            No spam, ever
+                            Your details stay private
                           </span>
                         </div>
                       </div>
