@@ -201,7 +201,8 @@ export function Header() {
         hint: "External",
         renderIcon: () => <BrandGlyph slug="linkedin" className="h-3.5 w-3.5" />,
         onSelect: () => {
-          window.open("https://linkedin.com/in/mhmzashahid1921", "_blank", "noopener,noreferrer")
+          // window.open("https://linkedin.com/in/mhmzashahid1921", "_blank", "noopener,noreferrer")
+          window.open("https://linkedin.com/in/muhammad-hamza-scnd-acc", "_blank", "noopener,noreferrer")
           setCmdOpen(false)
         },
       },
