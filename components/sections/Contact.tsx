@@ -15,6 +15,7 @@ import {
   Check,
   AlertCircle,
   ArrowUpRight,
+  ShieldCheck,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -46,6 +47,18 @@ const ENGAGEMENT_STEPS = [
     desc: "Deployed, tested, and ready for real-world traffic and scale.",
   },
 ]
+
+const EMAIL = "hamza209482@gmail.com"
+const PHONE = "+92 348 5391514"
+
+const fieldClass =
+  "w-full rounded-xl border border-border/80 bg-muted/30 px-3.5 py-2.5 text-sm font-medium text-foreground placeholder:text-muted-foreground/70 transition-all focus:border-[#162d59] focus:bg-background focus:outline-none focus:ring-2 focus:ring-[#162d59]/15 dark:focus:border-[#6f90c2] dark:focus:ring-[#6f90c2]/20"
+
+const labelClass =
+  "block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
+
+const iconTileClass =
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 bg-primary/10 text-navy-accent dark:border-[#6f90c2]/25"
 
 export function Contact() {
   const prefersReducedMotion = useReducedMotion()
@@ -136,14 +149,18 @@ export function Contact() {
       ref={sectionRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-shell relative bg-background border-t border-border/40 overflow-x-clip"
+      className="section-shell relative overflow-x-clip border-t border-border/40 bg-background"
     >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 right-1/4 w-[440px] h-[440px] bg-navy-radial pointer-events-none"
+        className="pointer-events-none absolute inset-0 hidden bg-architectural-grid opacity-25 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_50%,transparent_100%)] sm:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-0 hidden h-[420px] w-[420px] bg-navy-radial md:block"
       />
 
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
+      <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="contact-reveal">
           <SectionHeader
             index="05 //"
@@ -160,116 +177,115 @@ export function Contact() {
 
         {/* Single Unified Enterprise Split Desk */}
         <div className="contact-reveal">
-          <SpotlightCard className="rounded-3xl border-border/75 bg-card/85 shadow-sm">
+          <SpotlightCard className="overflow-hidden rounded-2xl border-border/75 bg-card/90 shadow-sm sm:rounded-3xl">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left Column: Engagement Process & Direct Channels */}
-              <div className="lg:col-span-5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-5 sm:gap-6 border-b lg:border-b-0 lg:border-r border-border/55 bg-muted/20">
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                      </span>
-                      AVAILABLE FOR WORK
+              {/* Left Column: Availability, Direct Channels & Engagement Process */}
+              <div className="order-2 flex flex-col gap-6 border-b border-border/55 bg-muted/20 p-4 sm:p-6 lg:order-1 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
-                      <Clock className="h-3.5 w-3.5 text-navy-accent" />
-                      &lt; 12h SLA
-                    </span>
-                  </div>
-
-                  {/* 3-Step Engagement Flow */}
-                  <div className="space-y-3">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-                      How We Work
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-3">
-                      {ENGAGEMENT_STEPS.map((item) => (
-                        <div key={item.step} className="flex items-start gap-3">
-                          <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#264882]/25 bg-primary/10 font-mono text-[10px] font-bold text-navy-accent dark:border-[#6f90c2]/25">
-                            {item.step}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
-                              {item.title}
-                            </p>
-                            <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                    AVAILABLE FOR WORK
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] whitespace-nowrap text-muted-foreground">
+                    <Clock className="h-3.5 w-3.5 text-navy-accent" />
+                    &lt; 12h SLA
+                  </span>
                 </div>
 
-                {/* Clean Hairline Direct Lines (No Cluttered Nested Cards) */}
-                <div className="space-y-3 pt-4 border-t border-border/55">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                {/* Direct Lines */}
+                <div className="space-y-3">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase">
                     Direct Lines
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 divide-y sm:divide-y-0 lg:divide-y divide-border/50 rounded-xl border border-border/60 bg-background/60 overflow-hidden">
-                    <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:border-r lg:border-r-0 border-border/50 group/row">
+                  <div className="divide-y divide-border/50 overflow-hidden rounded-xl border border-border/60 bg-background/70">
+                    <div className="flex items-center gap-2 p-2.5 sm:p-3">
                       <a
-                        href="mailto:hamza209482@gmail.com"
-                        className="flex items-center gap-2.5 min-w-0 flex-1 text-xs font-mono text-foreground hover:text-navy-accent transition-colors"
+                        href={`mailto:${EMAIL}`}
+                        className="group flex min-w-0 flex-1 items-center gap-3"
                       >
-                        <Mail className="h-3.5 w-3.5 text-navy-accent shrink-0" />
-                        <span className="truncate">hamza209482@gmail.com</span>
+                        <span className={iconTileClass}>
+                          <Mail className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                            Email
+                          </span>
+                          <span className="block truncate font-mono text-xs font-medium text-foreground transition-colors group-hover:text-navy-accent sm:text-[13px]">
+                            {EMAIL}
+                          </span>
+                        </span>
                       </a>
                       <button
                         type="button"
-                        onClick={(e) => handleCopy(e, "email", "hamza209482@gmail.com")}
+                        onClick={(e) => handleCopy(e, "email", EMAIL)}
                         aria-label="Copy email address"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-navy-accent transition-colors shrink-0 cursor-pointer"
+                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border/70 hover:bg-accent hover:text-navy-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {copiedField === "email" ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-500" />
+                          <Check className="h-4 w-4 text-emerald-500" />
                         ) : (
-                          <Copy className="h-3.5 w-3.5" />
+                          <Copy className="h-4 w-4" />
                         )}
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 px-3 py-2.5 group/row">
+                    <div className="flex items-center gap-2 p-2.5 sm:p-3">
                       <a
                         href="tel:+923485391514"
-                        className="flex items-center gap-2.5 min-w-0 flex-1 text-xs font-mono text-foreground hover:text-navy-accent transition-colors"
+                        className="group flex min-w-0 flex-1 items-center gap-3"
                       >
-                        <Phone className="h-3.5 w-3.5 text-navy-accent shrink-0" />
-                        <span className="truncate">+92 348 5391514</span>
+                        <span className={iconTileClass}>
+                          <Phone className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                            Phone
+                          </span>
+                          <span className="block truncate font-mono text-xs font-medium text-foreground transition-colors group-hover:text-navy-accent sm:text-[13px]">
+                            {PHONE}
+                          </span>
+                        </span>
                       </a>
                       <button
                         type="button"
-                        onClick={(e) => handleCopy(e, "phone", "+92 348 5391514")}
+                        onClick={(e) => handleCopy(e, "phone", PHONE)}
                         aria-label="Copy phone number"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-navy-accent transition-colors shrink-0 cursor-pointer"
+                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border/70 hover:bg-accent hover:text-navy-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {copiedField === "phone" ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-500" />
+                          <Check className="h-4 w-4 text-emerald-500" />
                         ) : (
-                          <Copy className="h-3.5 w-3.5" />
+                          <Copy className="h-4 w-4" />
                         )}
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 px-3 py-2.5 text-xs font-mono text-muted-foreground sm:col-span-2 lg:col-span-1 sm:border-t lg:border-t-0 border-border/50">
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <MapPin className="h-3.5 w-3.5 text-navy-accent shrink-0" />
-                        <span className="truncate">Karachi, PK • Remote Worldwide</span>
+                    <div className="flex items-center gap-3 p-2.5 sm:p-3">
+                      <span className={iconTileClass}>
+                        <MapPin className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                          Based In
+                        </span>
+                        <span className="block truncate font-mono text-xs font-medium text-muted-foreground sm:text-[13px]">
+                          Karachi, PK • Remote Worldwide
+                        </span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="grid grid-cols-2 gap-2">
                     <a
                       href="https://github.com/WorkForUse"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub Profile"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 h-8 px-3 rounded-lg border border-border/65 bg-background/70 text-xs font-mono font-medium text-foreground hover:border-[#264882]/50 hover:bg-primary hover:text-white transition-colors"
+                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/65 bg-background/70 px-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-[#264882]/50 hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <BrandGlyph slug="github" className="h-3.5 w-3.5" />
                       <span>GitHub</span>
@@ -280,7 +296,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn Profile"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 h-8 px-3 rounded-lg border border-border/65 bg-background/70 text-xs font-mono font-medium text-foreground hover:border-[#264882]/50 hover:bg-primary hover:text-white transition-colors"
+                      className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/65 bg-background/70 px-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-[#264882]/50 hover:bg-primary hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <BrandGlyph slug="linkedin" className="h-3.5 w-3.5" />
                       <span>LinkedIn</span>
@@ -288,10 +304,37 @@ export function Contact() {
                     </a>
                   </div>
                 </div>
+
+                {/* 3-Step Engagement Flow */}
+                <div className="space-y-3 border-t border-border/55 pt-5">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.15em] text-muted-foreground uppercase">
+                    How We Work
+                  </p>
+                  <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+                    {ENGAGEMENT_STEPS.map((item) => (
+                      <li
+                        key={item.step}
+                        className="flex items-start gap-3 rounded-xl border border-border/55 bg-background/60 p-3 transition-colors hover:border-[#264882]/35 dark:hover:border-[#6f90c2]/35"
+                      >
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#264882]/25 bg-primary/10 font-mono text-[10px] font-bold text-navy-accent dark:border-[#6f90c2]/25">
+                          {item.step}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs leading-snug font-semibold text-foreground sm:text-sm">
+                            {item.title}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
 
               {/* Right Column: Clean Production Inquiry Form */}
-              <div className="lg:col-span-7 p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
+              <div className="order-1 flex flex-col justify-between p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:p-7">
                 <AnimatePresence mode="wait">
                   {isSubmitted ? (
                     <motion.div
@@ -299,20 +342,23 @@ export function Contact() {
                       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.96 }}
-                      className="py-12 flex flex-col items-center text-center space-y-4 my-auto"
+                      className="my-auto flex flex-col items-center space-y-4 py-10 text-center sm:py-14"
                     >
-                      <div className="p-3 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                      <div className="rounded-full border border-emerald-500/20 bg-emerald-500/10 p-3 text-emerald-500">
                         <CheckCircle2 className="h-10 w-10" />
                       </div>
-                      <h3 className="text-2xl font-bold">Inquiry Transmitted</h3>
-                      <p className="text-sm text-muted-foreground max-w-sm">
-                        Thank you for reaching out. Your brief has been logged and I&apos;ll reply shortly.
+                      <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                        Inquiry Transmitted
+                      </h3>
+                      <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+                        Thank you for reaching out. Your brief has been logged and I&apos;ll reply
+                        shortly.
                       </p>
                       <Button
                         onClick={() => setIsSubmitted(false)}
                         variant="outline"
                         size="sm"
-                        className="rounded-full mt-2"
+                        className="mt-2 rounded-full"
                       >
                         Send Another Brief
                       </Button>
@@ -323,76 +369,87 @@ export function Contact() {
                       initial={prefersReducedMotion ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
                       onSubmit={handleSubmit}
-                      className="space-y-4 flex-1 flex flex-col justify-between"
+                      className="flex flex-1 flex-col justify-between gap-5"
                     >
                       <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-border/50 pb-3">
-                          <h3 className="text-base sm:text-lg font-bold tracking-tight">
-                            Project Brief
-                          </h3>
-                          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
-                            Encrypted Form
+                        <div className="flex items-center justify-between gap-3 border-b border-border/50 pb-4">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span className={iconTileClass}>
+                              <Send className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <h3 className="text-base font-bold tracking-tight sm:text-lg">
+                                Project Brief
+                              </h3>
+                              <p className="text-xs text-muted-foreground">
+                                Fields marked with * are required
+                              </p>
+                            </div>
+                          </div>
+                          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-muted/50 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                            <ShieldCheck className="h-3 w-3 text-navy-accent" />
+                            <span className="hidden sm:inline">Encrypted Form</span>
+                            <span className="sm:hidden">Secure</span>
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div className="space-y-1.5">
-                            <label
-                              htmlFor="name"
-                              className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
-                            >
-                              Your Name
+                            <label htmlFor="name" className={labelClass}>
+                              Your Name *
                             </label>
                             <input
                               id="name"
                               name="from_name"
                               required
                               type="text"
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/30 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                              autoComplete="name"
+                              className={fieldClass}
                               placeholder="e.g. Alex Morgan"
                             />
                           </div>
 
                           <div className="space-y-1.5">
-                            <label
-                              htmlFor="email"
-                              className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
-                            >
-                              Work Email
+                            <label htmlFor="email" className={labelClass}>
+                              Work Email *
                             </label>
                             <input
                               id="email"
                               name="from_email"
                               required
                               type="email"
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/30 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                              autoComplete="email"
+                              inputMode="email"
+                              className={fieldClass}
                               placeholder="e.g. alex@company.com"
                             />
                           </div>
                         </div>
 
                         <div className="space-y-1.5">
-                          <label
-                            htmlFor="subject"
-                            className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
-                          >
-                            Engagement Type
+                          <label htmlFor="subject" className={labelClass}>
+                            Engagement Type *
                           </label>
-                          <div className="flex flex-wrap gap-1.5 pb-1">
-                            {QUICK_SUBJECTS.map((topic) => (
-                              <button
-                                key={topic}
-                                type="button"
-                                onClick={() => setSubjectValue(topic)}
-                                className={`text-[11px] font-mono px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
-                                  subjectValue === topic
-                                    ? "border-transparent bg-primary text-primary-foreground font-semibold"
-                                    : "border-border/70 bg-muted/35 text-muted-foreground hover:text-foreground hover:border-[#264882]/45"
-                                }`}
-                              >
-                                {topic}
-                              </button>
-                            ))}
+                          <div className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:flex-wrap">
+                            {QUICK_SUBJECTS.map((topic) => {
+                              const active = subjectValue === topic
+                              return (
+                                <button
+                                  key={topic}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => setSubjectValue(topic)}
+                                  className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+                                    active
+                                      ? "border-transparent bg-primary font-semibold text-primary-foreground"
+                                      : "border-border/70 bg-muted/35 text-muted-foreground hover:border-[#264882]/45 hover:text-foreground"
+                                  }`}
+                                >
+                                  {active && <Check className="h-3 w-3 shrink-0" />}
+                                  <span className="truncate">{topic}</span>
+                                </button>
+                              )
+                            })}
                           </div>
                           <input
                             id="subject"
@@ -401,24 +458,21 @@ export function Contact() {
                             type="text"
                             value={subjectValue}
                             onChange={(e) => setSubjectValue(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/30 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium"
+                            className={fieldClass}
                             placeholder="e.g. Full-Stack SaaS Architecture / CRM Platform"
                           />
                         </div>
 
                         <div className="space-y-1.5">
-                          <label
-                            htmlFor="message"
-                            className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground"
-                          >
-                            Scope &amp; Timeline
+                          <label htmlFor="message" className={labelClass}>
+                            Scope &amp; Timeline *
                           </label>
                           <textarea
                             id="message"
                             name="message"
                             required
-                            rows={4}
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-muted/30 text-sm text-foreground placeholder:text-muted-foreground/70 focus:bg-background focus:outline-none focus:border-[#162d59] dark:focus:border-[#6f90c2] focus:ring-2 focus:ring-[#162d59]/15 transition-all font-medium resize-none"
+                            rows={5}
+                            className={`${fieldClass} min-h-[120px] resize-y sm:min-h-[132px]`}
                             placeholder="Outline your deliverables, timeline, or role details..."
                           />
                         </div>
@@ -429,33 +483,47 @@ export function Contact() {
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -4 }}
-                              className="flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive"
+                              role="alert"
+                              className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs leading-relaxed text-destructive"
                             >
-                              <AlertCircle className="h-4 w-4 shrink-0" />
+                              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                               <span>{errorMsg}</span>
                             </motion.div>
                           )}
                         </AnimatePresence>
                       </div>
 
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        variant="glow"
-                        className="w-full h-11 rounded-xl gap-2 font-semibold transition-all hover:scale-[1.01] active:scale-[0.99] mt-2 cursor-pointer"
-                      >
-                        {isSubmitting ? (
-                          <span className="flex items-center gap-2 font-mono text-xs">
-                            <span className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-primary-foreground border-t-transparent" />
-                            TRANSMITTING...
+                      <div className="space-y-3">
+                        <Button
+                          type="submit"
+                          disabled={isSubmitting}
+                          variant="glow"
+                          className="h-12 w-full cursor-pointer gap-2 rounded-xl font-semibold transition-all hover:scale-[1.01] active:scale-[0.99]"
+                        >
+                          {isSubmitting ? (
+                            <span className="flex items-center gap-2 font-mono text-xs">
+                              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
+                              TRANSMITTING...
+                            </span>
+                          ) : (
+                            <>
+                              <span>Transmit Inquiry</span>
+                              <Send className="h-4 w-4" />
+                            </>
+                          )}
+                        </Button>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="h-3.5 w-3.5 text-navy-accent" />
+                            Average reply: under 12 hours
                           </span>
-                        ) : (
-                          <>
-                            <span>Transmit Inquiry</span>
-                            <Send className="h-4 w-4" />
-                          </>
-                        )}
-                      </Button>
+                          <span className="inline-flex items-center gap-1.5">
+                            <ShieldCheck className="h-3.5 w-3.5 text-navy-accent" />
+                            No spam, ever
+                          </span>
+                        </div>
+                      </div>
                     </motion.form>
                   )}
                 </AnimatePresence>
